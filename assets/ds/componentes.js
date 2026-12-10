@@ -284,3 +284,39 @@ const duracao = (nome) => parseFloat(getComputedStyle(document.documentElement).
   addEventListener("resize", medir);
   medir();
 })();
+
+
+/* ── 6. Carrossel ──────────────────────────────────────────
+   Os botões de voltar e avançar da faixa de casos. Andam uma tela de
+   Cartões por vez e se apagam nas pontas. Sem JS eles não aparecem, e
+   a faixa continua rolando de lado.
+   ──────────────────────────────────────────────── */
+(() => {
+  document.querySelectorAll("[data-carrossel]").forEach((faixa) => {
+    const secao = faixa.closest("section");
+    const controles = secao && secao.querySelector("[data-carrossel-controles]");
+    if (!controles) return;
+    const volta = controles.querySelector("[data-carrossel-volta]");
+    const segue = controles.querySelector("[data-carrossel-segue]");
+    controles.hidden = false;
+
+    function passo() {
+      const card = faixa.firstElementChild;
+      const vao = parseFloat(getComputedStyle(faixa).columnGap) || 0;
+      const um = card ? card.getBoundingClientRect().width + vao : faixa.clientWidth;
+      return Math.max(um, Math.floor((faixa.clientWidth + vao) / um) * um);
+    }
+    function marcar() {
+      const fim = faixa.scrollWidth - faixa.clientWidth - 2;
+      volta.disabled = faixa.scrollLeft <= 2;
+      segue.disabled = faixa.scrollLeft >= fim;
+      controles.hidden = faixa.scrollWidth <= faixa.clientWidth + 2;
+    }
+    const andar = (dir) => faixa.scrollBy({ left: dir * passo(), behavior: calmo.matches ? "auto" : "smooth" });
+    volta.addEventListener("click", () => andar(-1));
+    segue.addEventListener("click", () => andar(1));
+    faixa.addEventListener("scroll", marcar, { passive: true });
+    addEventListener("resize", marcar);
+    marcar();
+  });
+})();

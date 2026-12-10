@@ -1096,6 +1096,8 @@ html:not(.js) .menu-botao { display: none; }
 .sheet__lista > li:nth-child(5) { --i: 4; }
 .sheet__lista > li:nth-child(6) { --i: 5; }
 .sheet__contato { --i: 6; }
+.sheet__projetos { --i: 6; }
+.sheet__projetos + .sheet__contato { --i: 7; }
 .sheet__fundo {
   position: fixed;
   inset: var(--altura-cabecalho) 0 0;
@@ -1115,6 +1117,10 @@ html:not(.js) .menu-botao { display: none; }
 @media (min-width: 720px) {
   .sheet__inner { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; }
   .sheet__contato { border-top: 0; padding-top: 0; }
+  /* Com os projetos IC, a lista do site ocupa as duas linhas e os dois
+     grupos para fora empilham na coluna da direita. */
+  .sheet__inner:has(.sheet__projetos) { grid-template-rows: auto auto; row-gap: var(--space-24); }
+  .sheet__inner:has(.sheet__projetos) .sheet__lista { grid-row: span 2; align-self: end; }
 }
 
 /* ============================================================
@@ -1283,6 +1289,7 @@ html:not(.js) .menu-botao { display: none; }
   .cards[data-layout="mosaico"] > [data-tamanho="terco"] { grid-column: span 2; }
   .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__grade { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .footer__grade:has(> .footer__col + .footer__col) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (min-width: 1100px) {
   .cards[data-layout="mosaico"] > [data-tamanho="dois-tercos"] { grid-column: span 4; }
@@ -1628,13 +1635,82 @@ html:not(.js) .menu-botao { display: none; }
 .lista-casos { display: grid; gap: var(--space-24); padding-bottom: var(--space-secao); }
 
 /* Individual Contributor. Os projetos que o Jeff constrói com o Claude
-   Code, cada um num site próprio. Cartões terco, três por linha a partir
-   do tablet, com o Link externo descendo até o pé para os três ficarem
-   na mesma altura. */
+   Code, cada um num site próprio. Vem logo depois do hero, com título
+   e Cartões maiores que os do Carrossel de casos, e a base no lime com
+   a Etiqueta e o Link para fora. Três por linha a partir do tablet. */
 .lista-projetos { display: grid; gap: var(--space-24); padding-bottom: var(--space-secao); }
-.lista-projetos .cards[data-layout="mosaico"] > .card { display: flex; flex-direction: column; gap: var(--space-12); }
-.lista-projetos .card > .badges { margin-top: var(--space-4); }
-.lista-projetos .card > .link { margin-top: auto; align-self: flex-start; }
+.lista-projetos .prosa { display: grid; gap: var(--space-16); }
+.lista-projetos .prosa > * + * { margin-top: 0; }
+.card[data-variant="projeto"] { display: flex; flex-direction: column; gap: var(--space-12); padding-bottom: 0; overflow: hidden; }
+.cards[data-layout="mosaico"] > .card[data-variant="projeto"] { display: flex; }
+.cards[data-layout="mosaico"] > .card[data-variant="projeto"] h3 { font-family: var(--font-flare); font-weight: 400; font-size: var(--text-titulo); line-height: 1.05; }
+.card[data-variant="projeto"] > .t-apoio { margin-bottom: var(--space-12); }
+.card[data-variant="projeto"] .card__base { margin-top: auto; gap: var(--space-12); }
+@media (min-width: 720px) {
+  .lista-projetos .cards[data-layout="mosaico"] > .card { grid-column: span 2; }
+}
+
+/* Carrossel de casos. Os casos de gestão numa faixa que rola de lado,
+   um e pouco por vez no celular, dois no tablet e três no desktop.
+   Sem JS a faixa rola com o dedo, o trackpad e as setas do teclado,
+   e o Cartão seguinte aparece cortado na borda para dizer que há
+   mais. Com JS ganha os botões de voltar e avançar. */
+.carrossel__topo { display: flex; align-items: center; gap: var(--space-16); }
+.carrossel__topo .section__rotulo { flex: 1; }
+.carrossel__controles { display: flex; gap: var(--space-8); }
+.carrossel__controles[hidden] { display: none; }
+.carrossel__botao {
+  display: grid;
+  place-items: center;
+  width: var(--alvo);
+  height: var(--alvo);
+  border: var(--stroke) solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--text-lead);
+  cursor: pointer;
+  transition: opacity var(--dur-media) var(--ease-troca), transform var(--dur-rapida) var(--ease-saida);
+}
+.carrossel__botao i { font-style: normal; transition: transform var(--dur-media) var(--ease-saida); }
+.carrossel__botao:active { transform: scale(.92); }
+.carrossel__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.carrossel__botao:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .carrossel__botao[data-carrossel-volta]:not(:disabled):hover i { transform: translateX(-3px); }
+  .carrossel__botao[data-carrossel-segue]:not(:disabled):hover i { transform: translateX(3px); }
+}
+.cards[data-layout="carrossel"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 82%;
+  gap: var(--grade-vao);
+  overflow-x: auto;
+  min-width: 0;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: var(--space-16);
+}
+.cards[data-layout="carrossel"] > .card { scroll-snap-align: start; }
+/* Como no mosaico, os Cartões dividem as linhas da faixa (subgrid), e
+   as bases no acento saem alinhadas por mais que um título tenha uma
+   linha a mais. */
+@supports (grid-template-rows: subgrid) {
+  .cards[data-layout="carrossel"] { grid-template-rows: repeat(5, auto); }
+  .cards[data-layout="carrossel"] > .card[data-variant="caso"] { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-12); }
+  .cards[data-layout="carrossel"] > .card[data-variant="caso"] > .card__base { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-16); margin-top: var(--space-12); }
+}
+.cards[data-layout="carrossel"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cards[data-layout="carrossel"] { scroll-behavior: smooth; }
+}
+@media (min-width: 720px) {
+  .cards[data-layout="carrossel"] { grid-auto-columns: calc((100% - var(--grade-vao)) / 2); }
+}
+@media (min-width: 1100px) {
+  .cards[data-layout="carrossel"] { grid-auto-columns: calc((100% - 2 * var(--grade-vao)) / 3); }
+}
 
 /* Grupo de links dentro do menu. */
 .grupo { display: grid; gap: var(--space-12); align-content: start; }
