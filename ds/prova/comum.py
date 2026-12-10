@@ -130,6 +130,12 @@ def cabecalho(pre, aqui, pular="Pular para o caso", atual="case-omnichat.html"):
     <ul class="sheet__lista">
 {itens}
     </ul>
+    <div class="sheet__contato sheet__projetos">
+      <p class="t-rotulo">Individual Contributor</p>
+      <ul class="sheet__secundaria">
+{links_projetos()}
+      </ul>
+    </div>
     <div class="sheet__contato">
       <p class="t-rotulo">Contato</p>
       <ul class="sheet__secundaria">
@@ -159,6 +165,12 @@ def rodape(pre, aqui, atual="case-omnichat.html"):
         <p class="t-rotulo">Páginas</p>
         <ul>
 {itens}
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Individual Contributor">
+        <p class="t-rotulo">Individual Contributor</p>
+        <ul>
+{links_projetos()}
         </ul>
       </nav>
     </div>
@@ -457,12 +469,15 @@ CASOS = [
 ]
 
 
-def cartao_caso(pre, n, arq, acento, nome, titulo, frase, salto_, ficha_):
+def cartao_caso(pre, n, arq, acento, nome, titulo, frase, salto_, ficha_, compacto=False):
+    """`compacto` é o Cartão no Carrossel de casos da Home, sem a frase
+    de apoio, para três caberem lado a lado."""
     antes, depois, que = salto_
-    return f"""<article class="card" data-variant="caso" data-acento="{acento}" data-tamanho="meio">
+    tamanho = "" if compacto else ' data-tamanho="meio"'
+    apoio = "" if compacto else f'\n    <p class="t-apoio">{frase}</p>'
+    return f"""<article class="card" data-variant="caso" data-acento="{acento}"{tamanho}>
     <p class="t-rotulo">0{n} · {nome}</p>
-    <h3>{titulo}</h3>
-    <p class="t-apoio">{frase}</p>
+    <h3>{titulo}</h3>{apoio}
     <div class="card__base">
       <div class="stat" data-variant="salto">
         <span class="stat__antes"><span class="sr">De </span>{antes}</span>
@@ -482,3 +497,69 @@ def lista_casos(pre, revelar=True):
   <h2 class="section__rotulo t-rotulo" id="casos-titulo">Cinco casos</h2>
   <div class="cards" data-layout="mosaico"{r}>{cartoes}</div>
 </section>"""
+
+
+def carrossel_casos(pre, revelar=True):
+    """Os casos de gestão na Home, num Carrossel de três por vez no
+    desktop. Sem JS é uma faixa que rola de lado, com o Cartão seguinte
+    aparecendo na borda. Com JS ganha os botões de voltar e avançar."""
+    r = " data-revelar" if revelar else ""
+    cartoes = "".join(cartao_caso(pre, n, *c, compacto=True) for n, c in enumerate(CASOS, 1))
+    return f"""<section class="lista-casos" id="casos" aria-labelledby="casos-titulo">
+  <div class="carrossel__topo">
+    <h2 class="section__rotulo t-rotulo" id="casos-titulo">Casos de gestão, como Product Design Manager</h2>
+    <div class="carrossel__controles" data-carrossel-controles hidden>
+      <button class="carrossel__botao" type="button" data-carrossel-volta aria-controls="casos-faixa" aria-label="Casos anteriores"><i aria-hidden="true">←</i></button>
+      <button class="carrossel__botao" type="button" data-carrossel-segue aria-controls="casos-faixa" aria-label="Próximos casos"><i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+  <div class="cards" data-layout="carrossel" id="casos-faixa" data-carrossel tabindex="0" role="region" aria-label="Cinco casos de gestão, role para o lado"{r}>{cartoes}</div>
+</section>"""
+
+
+# Individual Contributor. Projetos que o Jeff desenhou e construiu sozinho
+# com o Claude Code. Cada um tem identidade própria e mora num site dedicado,
+# fora do portfólio, por isso o Link é `externo` e não entra na fila dos casos.
+# PENDENTE. Os endereços abaixo são marcadores até o Jeff mandar os links.
+PROJETOS = [
+    ("#pendente-link-dieta", "alvo", "Dieta",
+     "Um produto para planejar e acompanhar a&nbsp;alimentação, do&nbsp;primeiro esboço ao&nbsp;ar."),
+    ("#pendente-link-calistenia", "pessoa", "Calistenia",
+     "Um produto para montar e seguir treinos com o&nbsp;peso do&nbsp;corpo, do&nbsp;primeiro esboço ao&nbsp;ar."),
+    ("#pendente-link-financeiro", "grafico", "Financeiro",
+     "Um produto para organizar as&nbsp;finanças pessoais, do&nbsp;primeiro esboço ao&nbsp;ar."),
+]
+PROJETOS_APOIO = ("Além de liderar times, eu&nbsp;construo. Cada projeto tem identidade própria "
+                  "e&nbsp;um site que conta como ele foi feito, do&nbsp;primeiro esboço ao&nbsp;ar.")
+
+
+def cartao_projeto(pre, n, url, icone_, nome, frase):
+    return f"""<article class="card" data-variant="projeto">
+    {icone(pre, icone_, 56, cor="lime")}
+    <p class="t-rotulo">Projeto 0{n}</p>
+    <h3>{nome}</h3>
+    <p class="t-apoio">{frase}</p>
+    <div class="card__base">
+      <ul class="badges" role="list"><li><span class="badge" data-variant="tinta">Feito com Claude Code</span></li></ul>
+      <a class="link" data-variant="externo" href="{url}" target="_blank" rel="noopener"><span>Ver o projeto<span class="sr">, {nome}, em outro site</span></span> <i aria-hidden="true">↗</i></a>
+    </div>
+  </article>"""
+
+
+def lista_projetos(pre, revelar=True):
+    r = " data-revelar" if revelar else ""
+    cartoes = "".join(cartao_projeto(pre, n, *p) for n, p in enumerate(PROJETOS, 1))
+    return f"""<section class="lista-projetos" id="individual-contributor" aria-labelledby="projetos-titulo">
+  <p class="section__rotulo t-rotulo">Individual Contributor</p>
+  <div class="prosa"{r}>
+    <h2 class="t-titulo" id="projetos-titulo">Três produtos que&nbsp;eu&nbsp;desenhei e&nbsp;construí com o&nbsp;Claude Code</h2>
+    <p class="t-lead">{PROJETOS_APOIO}</p>
+  </div>
+  <div class="cards" data-layout="mosaico"{r}>{cartoes}</div>
+</section>"""
+
+
+def links_projetos(classe=""):
+    """Os projetos IC como Links externos, para o menu e o rodapé."""
+    return "\n".join(f'          <li><a class="link{classe}" data-variant="externo" href="{url}" target="_blank" rel="noopener">{nome} <i aria-hidden="true">↗</i></a></li>'
+                     for url, _, nome, _ in PROJETOS)
