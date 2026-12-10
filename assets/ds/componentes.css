@@ -1627,6 +1627,15 @@ html:not(.js) .menu-botao { display: none; }
    mosaico com dois por linha a partir do tablet. */
 .lista-casos { display: grid; gap: var(--space-24); padding-bottom: var(--space-secao); }
 
+/* Individual Contributor. Os projetos que o Jeff constrói com o Claude
+   Code, cada um num site próprio. Cartões terco, três por linha a partir
+   do tablet, com o Link externo descendo até o pé para os três ficarem
+   na mesma altura. */
+.lista-projetos { display: grid; gap: var(--space-24); padding-bottom: var(--space-secao); }
+.lista-projetos .cards[data-layout="mosaico"] > .card { display: flex; flex-direction: column; gap: var(--space-12); }
+.lista-projetos .card > .badges { margin-top: var(--space-4); }
+.lista-projetos .card > .link { margin-top: auto; align-self: flex-start; }
+
 /* Grupo de links dentro do menu. */
 .grupo { display: grid; gap: var(--space-12); align-content: start; }
 

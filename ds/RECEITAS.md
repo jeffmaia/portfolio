@@ -85,13 +85,16 @@ Publicada no passo 4 da Fase 6, em `index.html`, gerada por `ds/prova/home.py`. 
 | --- | --- | --- |
 | 1 | Hero | A frase "O ofício continua o mesmo. O jeito de fazer, não." na largura toda, com as cores atrás das palavras e os adesivos em volta. Abaixo dela, a linha de apoio sobre o que o Jeff faz |
 | 2 | Lista de casos | Um Cartão por caso, na ordem da fila |
-| 3 | Rodapé | Igual ao do caso |
+| 3 | Individual Contributor | Rótulo, um parágrafo em `t-lead` e três Cartões `terco`, um por projeto feito com o Claude Code |
+| 4 | Rodapé | Igual ao do caso |
 
 **Hero.** A frase é a própria cena (ver `ds/fichas/hero.md` e `ds/ROTEIRO-HERO.md`). Na chegada ela vai do rascunho à página pronta, uma vez, em uns 3,2s, e na rolagem só se desloca um pouco. Por isso a cortina do Carregamento não monta a tela na Home. O tamanho da frase vem de `--text-hero` e `--text-hero-estreito`, fora da escala de texto. Duas linhas do tablet para cima e seis no celular, e a frase sempre cabe inteira na altura visível da tela ao abrir, com só o começo da linha de apoio embaixo. No desktop a primeira tela deixa ver o rótulo e o alto dos primeiros Cartões da Lista. Sem JS ou com movimento reduzido, a página chega pronta.
 
 **Lista de casos.** Ocupa o lugar da Cena dos casos, que saiu. É uma `section.lista-casos` com o rótulo "Cinco casos" (`h2.section__rotulo`) e um mosaico de Cartões `caso`, um por caso, todos `meio` (ver a ficha do Cartão). Cada Cartão leva o acento do próprio caso (`data-acento` no Cartão) e tem, nesta ordem, o rótulo com o número e o nome do caso, o título do caso como `h3`, a frase de apoio, e na base do acento o Dado `salto` em tamanho de grupo, a ficha compacta (papel e duração numa linha) e um Link `seguir`, "Ver o caso". Não há Botão dentro da lista. Cinco Botões lado a lado disputariam entre si, e a ação principal da Home é escolher um caso.
 
 Do tablet para cima são dois Cartões por linha, com as partes alinhadas de um Cartão para o outro. No celular, um debaixo do outro.
+
+**Individual Contributor.** Em prova, à espera da sua aprovação. Uma `section.lista-projetos` com o rótulo "Individual Contributor", um parágrafo que diz que os projetos foram desenhados e construídos com o Claude Code e um mosaico de três Cartões `terco`. Cada Cartão leva o ícone no lime, o rótulo "Projeto 0N", o nome como `h3`, uma frase, a Etiqueta `acento` "Feito com Claude Code" e o Link `externo` "Ver o projeto", que abre o site dedicado em outra aba. Os projetos não entram na fila dos casos, porque cada um tem identidade própria e mora fora do portfólio. O texto e os endereços ficam em `PROJETOS`, em `ds/prova/comum.py`. É o segundo mosaico da Home, o que a ficha do Cartão ainda não prevê.
 
 **O que saiu.** O convite ao manifesto (D7), a seta de descer e a cena com o orbe do número. A página do Manifesto saiu do ar e o git guarda a página para ela ser repensada depois.
 

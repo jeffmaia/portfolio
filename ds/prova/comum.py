@@ -482,3 +482,40 @@ def lista_casos(pre, revelar=True):
   <h2 class="section__rotulo t-rotulo" id="casos-titulo">Cinco casos</h2>
   <div class="cards" data-layout="mosaico"{r}>{cartoes}</div>
 </section>"""
+
+
+# Individual Contributor. Projetos que o Jeff desenhou e construiu sozinho
+# com o Claude Code. Cada um tem identidade própria e mora num site dedicado,
+# fora do portfólio, por isso o Link é `externo` e não entra na fila dos casos.
+# PENDENTE. Os endereços abaixo são marcadores até o Jeff mandar os links.
+PROJETOS = [
+    ("#pendente-link-dieta", "alvo", "Dieta",
+     "Um produto para planejar e acompanhar a&nbsp;alimentação, do&nbsp;primeiro esboço ao&nbsp;ar."),
+    ("#pendente-link-calistenia", "pessoa", "Calistenia",
+     "Um produto para montar e seguir treinos com o&nbsp;peso do&nbsp;corpo, do&nbsp;primeiro esboço ao&nbsp;ar."),
+    ("#pendente-link-financeiro", "grafico", "Financeiro",
+     "Um produto para organizar as&nbsp;finanças pessoais, do&nbsp;primeiro esboço ao&nbsp;ar."),
+]
+PROJETOS_APOIO = ("Além de liderar times, eu&nbsp;construo. Três produtos que desenhei e&nbsp;programei sozinho com o&nbsp;Claude Code, "
+                  "cada um com identidade própria e&nbsp;um site que conta como ele foi&nbsp;feito.")
+
+
+def cartao_projeto(pre, n, url, icone_, nome, frase):
+    return f"""<article class="card" data-tamanho="terco">
+    {icone(pre, icone_, 48, cor="lime")}
+    <p class="t-rotulo">Projeto 0{n}</p>
+    <h3>{nome}</h3>
+    <p class="t-apoio">{frase}</p>
+    <ul class="badges" role="list"><li><span class="badge" data-variant="acento">Feito com Claude Code</span></li></ul>
+    <a class="link" data-variant="externo" href="{url}" target="_blank" rel="noopener"><span>Ver o projeto<span class="sr">, {nome}, em outro site</span></span> <i aria-hidden="true">↗</i></a>
+  </article>"""
+
+
+def lista_projetos(pre, revelar=True):
+    r = " data-revelar" if revelar else ""
+    cartoes = "".join(cartao_projeto(pre, n, *p) for n, p in enumerate(PROJETOS, 1))
+    return f"""<section class="lista-projetos" id="individual-contributor" aria-labelledby="projetos-titulo">
+  <h2 class="section__rotulo t-rotulo" id="projetos-titulo">Individual Contributor</h2>
+  <p class="t-lead prosa"{r}>{PROJETOS_APOIO}</p>
+  <div class="cards" data-layout="mosaico"{r}>{cartoes}</div>
+</section>"""
