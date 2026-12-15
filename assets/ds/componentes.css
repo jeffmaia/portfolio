@@ -29,6 +29,11 @@ html {
   /* O pulo para uma âncora para abaixo do cabeçalho fixo, e não
      embaixo dele. Quem acrescenta outra barra fixa aumenta o valor. */
   scroll-padding-top: var(--rolagem-topo, 88px);
+  /* A página nunca rola de lado. Só blocos como o Carrossel rolam na
+     horizontal, dentro deles. O hidden fica para o Safari que ainda
+     não conhece o clip, e o clip vale onde existe. */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 /* Pular para uma seção ou voltar ao topo rola a página até lá, em
    vez de cortar seco para o destino. */
@@ -1096,6 +1101,8 @@ html:not(.js) .menu-botao { display: none; }
 .sheet__lista > li:nth-child(5) { --i: 4; }
 .sheet__lista > li:nth-child(6) { --i: 5; }
 .sheet__contato { --i: 6; }
+.sheet__projetos { --i: 6; }
+.sheet__projetos + .sheet__contato { --i: 7; }
 .sheet__fundo {
   position: fixed;
   inset: var(--altura-cabecalho) 0 0;
@@ -1115,6 +1122,10 @@ html:not(.js) .menu-botao { display: none; }
 @media (min-width: 720px) {
   .sheet__inner { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; }
   .sheet__contato { border-top: 0; padding-top: 0; }
+  /* Com os projetos IC, a lista do site ocupa as duas linhas e os dois
+     grupos para fora empilham na coluna da direita. */
+  .sheet__inner:has(.sheet__projetos) { grid-template-rows: auto auto; row-gap: var(--space-24); }
+  .sheet__inner:has(.sheet__projetos) .sheet__lista { grid-row: span 2; align-self: end; }
 }
 
 /* ============================================================
@@ -1283,6 +1294,7 @@ html:not(.js) .menu-botao { display: none; }
   .cards[data-layout="mosaico"] > [data-tamanho="terco"] { grid-column: span 2; }
   .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__grade { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .footer__grade:has(> .footer__col + .footer__col) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (min-width: 1100px) {
   .cards[data-layout="mosaico"] > [data-tamanho="dois-tercos"] { grid-column: span 4; }
@@ -1625,7 +1637,118 @@ html:not(.js) .menu-botao { display: none; }
 
 /* Lista de casos. Um Cartão de caso por caso, na ordem da fila, no
    mosaico com dois por linha a partir do tablet. */
-.lista-casos { display: grid; gap: var(--space-24); padding-bottom: var(--space-secao); }
+.lista-casos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); padding-bottom: var(--space-secao); }
+
+/* Individual Contributor. Os projetos que o Jeff constrói com o Claude
+   Code, cada um num site próprio. Vem logo depois do hero, com título
+   e Cartões maiores que os do Carrossel de casos, e a base no lime com
+   a Etiqueta e o Link para fora. Três por linha a partir do tablet. */
+.lista-projetos { display: grid; gap: var(--space-24); padding-bottom: var(--space-secao); }
+.lista-projetos .prosa { display: grid; gap: var(--space-16); }
+.lista-projetos .prosa > * + * { margin-top: 0; }
+.card[data-variant="projeto"] { display: flex; flex-direction: column; gap: var(--space-12); padding-bottom: 0; overflow: hidden; }
+.cards[data-layout="mosaico"] > .card[data-variant="projeto"] { display: flex; }
+.cards[data-layout="mosaico"] > .card[data-variant="projeto"] h3 { font-family: var(--font-flare); font-weight: 400; font-size: var(--text-titulo); line-height: 1.05; }
+.card[data-variant="projeto"] > .t-apoio { margin-bottom: var(--space-12); }
+.card[data-variant="projeto"] .card__base { margin-top: auto; gap: var(--space-12); }
+/* Projeto que ainda não está no ar. No lugar do Link, um aviso sem
+   alvo, e no menu e no rodapé o nome sem link, com o selo ao lado. */
+.card__breve { display: inline-flex; align-items: center; margin: 0; font-weight: 700; font-size: var(--text-rotulo); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; }
+.breve { display: inline-flex; align-items: center; gap: var(--space-8); min-height: 32px; font-size: var(--text-apoio); opacity: .75; }
+.breve__selo { font-size: var(--text-rotulo); font-weight: 700; letter-spacing: var(--tracking-rotulo); text-transform: uppercase; }
+.sheet__secundaria .breve { min-height: var(--alvo); }
+.footer__col .breve { font-size: inherit; }
+@media (min-width: 720px) {
+  .lista-projetos .cards[data-layout="mosaico"] > .card { grid-column: span 2; }
+}
+/* Lado a lado, os Cartões de projeto dividem as linhas da grade
+   (subgrid), como os de caso. O ícone, o rótulo, o nome, a frase, a
+   Etiqueta e a ação de um ficam na mesma altura que os do vizinho, e
+   as bases no lime começam e terminam juntas, com Link ou com Em breve. */
+@supports (grid-template-rows: subgrid) {
+  .cards[data-layout="mosaico"] > .card[data-variant="projeto"] { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: var(--space-12); }
+  .cards[data-layout="mosaico"] > .card[data-variant="projeto"] > .card__base { grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-12); margin-top: 0; }
+  .card[data-variant="projeto"] > .t-apoio { margin-bottom: var(--space-12); }
+}
+
+/* Carrossel de casos. Os casos de gestão numa faixa que rola de lado,
+   um e pouco por vez no celular, dois no tablet e três no desktop.
+   Sem JS a faixa rola com o dedo, o trackpad e as setas do teclado,
+   e o Cartão seguinte aparece cortado na borda para dizer que há
+   mais. Com JS ganha os botões de voltar e avançar. */
+.carrossel__topo { display: flex; align-items: center; gap: var(--space-16); }
+.carrossel__topo .section__rotulo { flex: 1; }
+.carrossel__controles { display: flex; gap: var(--space-8); }
+.carrossel__controles[hidden] { display: none; }
+.carrossel__botao {
+  display: grid;
+  place-items: center;
+  width: var(--alvo);
+  height: var(--alvo);
+  border: var(--stroke) solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--text-lead);
+  cursor: pointer;
+  transition: opacity var(--dur-media) var(--ease-troca), border-color var(--dur-media) var(--ease-troca), transform var(--dur-rapida) var(--ease-saida);
+}
+.carrossel__botao i { font-style: normal; transition: transform var(--dur-media) var(--ease-saida); }
+.carrossel__botao:active { transform: scale(.92); }
+.carrossel__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.carrossel__botao:disabled { border-style: dashed; opacity: .6; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .carrossel__botao[data-carrossel-volta]:not(:disabled):hover i { transform: translateX(-3px); }
+  .carrossel__botao[data-carrossel-segue]:not(:disabled):hover i { transform: translateX(3px); }
+}
+.cards[data-layout="carrossel"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 82%;
+  gap: var(--grade-vao);
+  overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
+  /* A faixa é a caixa de referência do que vai posicionado dentro dela,
+     como o texto só para leitor de tela dos Links. Sem isso esse texto
+     escapa do corte da faixa, chega à borda do último Cartão e a página
+     inteira rola de lado no celular. A largura vem só de fora. */
+  position: relative;
+  contain: inline-size;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: var(--space-16);
+}
+.cards[data-layout="carrossel"] > .card { scroll-snap-align: start; }
+/* Com JS a faixa anda pelos botões, pelo dedo e pelo arrastar do mouse,
+   e a barra de rolagem some. Sem JS ela fica, porque é o jeito de ver
+   que há mais Cartões. */
+html.js .cards[data-layout="carrossel"] { scrollbar-width: none; padding-bottom: 0; }
+html.js .cards[data-layout="carrossel"]::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  html.js .cards[data-layout="carrossel"] { cursor: grab; }
+}
+.cards[data-layout="carrossel"][data-arrastando] { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.cards[data-layout="carrossel"][data-arrastando] a { pointer-events: none; }
+/* Como no mosaico, os Cartões dividem as linhas da faixa (subgrid), e
+   as bases no acento saem alinhadas por mais que um título tenha uma
+   linha a mais. */
+@supports (grid-template-rows: subgrid) {
+  .cards[data-layout="carrossel"] { grid-template-rows: repeat(5, auto); }
+  .cards[data-layout="carrossel"] > .card[data-variant="caso"] { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-12); }
+  .cards[data-layout="carrossel"] > .card[data-variant="caso"] > .card__base { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-16); margin-top: var(--space-12); }
+}
+.cards[data-layout="carrossel"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cards[data-layout="carrossel"] { scroll-behavior: smooth; }
+}
+@media (min-width: 720px) {
+  .cards[data-layout="carrossel"] { grid-auto-columns: calc((100% - var(--grade-vao)) / 2); }
+}
+@media (min-width: 1100px) {
+  .cards[data-layout="carrossel"] { grid-auto-columns: calc((100% - 2 * var(--grade-vao)) / 3); }
+}
 
 /* Grupo de links dentro do menu. */
 .grupo { display: grid; gap: var(--space-12); align-content: start; }
