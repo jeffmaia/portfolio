@@ -1648,13 +1648,22 @@ html:not(.js) .menu-botao { display: none; }
 .card[data-variant="projeto"] .card__base { margin-top: auto; gap: var(--space-12); }
 /* Projeto que ainda não está no ar. No lugar do Link, um aviso sem
    alvo, e no menu e no rodapé o nome sem link, com o selo ao lado. */
-.card__breve { display: inline-flex; align-items: center; min-height: var(--alvo); font-weight: 700; font-size: var(--text-rotulo); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; }
+.card__breve { display: inline-flex; align-items: center; margin: 0; font-weight: 700; font-size: var(--text-rotulo); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; }
 .breve { display: inline-flex; align-items: center; gap: var(--space-8); min-height: 32px; font-size: var(--text-apoio); opacity: .75; }
 .breve__selo { font-size: var(--text-rotulo); font-weight: 700; letter-spacing: var(--tracking-rotulo); text-transform: uppercase; }
 .sheet__secundaria .breve { min-height: var(--alvo); }
 .footer__col .breve { font-size: inherit; }
 @media (min-width: 720px) {
   .lista-projetos .cards[data-layout="mosaico"] > .card { grid-column: span 2; }
+}
+/* Lado a lado, os Cartões de projeto dividem as linhas da grade
+   (subgrid), como os de caso. O ícone, o rótulo, o nome, a frase, a
+   Etiqueta e a ação de um ficam na mesma altura que os do vizinho, e
+   as bases no lime começam e terminam juntas, com Link ou com Em breve. */
+@supports (grid-template-rows: subgrid) {
+  .cards[data-layout="mosaico"] > .card[data-variant="projeto"] { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: var(--space-12); }
+  .cards[data-layout="mosaico"] > .card[data-variant="projeto"] > .card__base { grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-12); margin-top: 0; }
+  .card[data-variant="projeto"] > .t-apoio { margin-bottom: var(--space-12); }
 }
 
 /* Carrossel de casos. Os casos de gestão numa faixa que rola de lado,
