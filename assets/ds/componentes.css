@@ -1646,6 +1646,13 @@ html:not(.js) .menu-botao { display: none; }
 .cards[data-layout="mosaico"] > .card[data-variant="projeto"] h3 { font-family: var(--font-flare); font-weight: 400; font-size: var(--text-titulo); line-height: 1.05; }
 .card[data-variant="projeto"] > .t-apoio { margin-bottom: var(--space-12); }
 .card[data-variant="projeto"] .card__base { margin-top: auto; gap: var(--space-12); }
+/* Projeto que ainda não está no ar. No lugar do Link, um aviso sem
+   alvo, e no menu e no rodapé o nome sem link, com o selo ao lado. */
+.card__breve { display: inline-flex; align-items: center; min-height: var(--alvo); font-weight: 700; font-size: var(--text-rotulo); letter-spacing: var(--tracking-rotulo); text-transform: uppercase; }
+.breve { display: inline-flex; align-items: center; gap: var(--space-8); min-height: 32px; font-size: var(--text-apoio); opacity: .75; }
+.breve__selo { font-size: var(--text-rotulo); font-weight: 700; letter-spacing: var(--tracking-rotulo); text-transform: uppercase; }
+.sheet__secundaria .breve { min-height: var(--alvo); }
+.footer__col .breve { font-size: inherit; }
 @media (min-width: 720px) {
   .lista-projetos .cards[data-layout="mosaico"] > .card { grid-column: span 2; }
 }

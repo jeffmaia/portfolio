@@ -520,13 +520,15 @@ def carrossel_casos(pre, revelar=True):
 # Individual Contributor. Projetos que o Jeff desenhou e construiu sozinho
 # com o Claude Code. Cada um tem identidade própria e mora num site dedicado,
 # fora do portfólio, por isso o Link é `externo` e não entra na fila dos casos.
-# PENDENTE. Os endereços abaixo são marcadores até o Jeff mandar os links.
+# PENDENTE. Os endereços de Dieta e Calistenia são marcadores até o Jeff
+# mandar os links. Sem endereço (None) o projeto ainda não está pronto e
+# aparece como "Em breve", sem Link.
 PROJETOS = [
     ("#pendente-link-dieta", "alvo", "Dieta",
      "Um produto para planejar e acompanhar a&nbsp;alimentação, do&nbsp;primeiro esboço ao&nbsp;ar."),
     ("#pendente-link-calistenia", "pessoa", "Calistenia",
      "Um produto para montar e seguir treinos com o&nbsp;peso do&nbsp;corpo, do&nbsp;primeiro esboço ao&nbsp;ar."),
-    ("#pendente-link-financeiro", "grafico", "Financeiro",
+    (None, "grafico", "Financeiro",
      "Um produto para organizar as&nbsp;finanças pessoais, do&nbsp;primeiro esboço ao&nbsp;ar."),
 ]
 PROJETOS_APOIO = ("Além de liderar times, eu&nbsp;construo. Cada projeto tem identidade própria "
@@ -534,6 +536,8 @@ PROJETOS_APOIO = ("Além de liderar times, eu&nbsp;construo. Cada projeto tem id
 
 
 def cartao_projeto(pre, n, url, icone_, nome, frase):
+    acao = (f'<a class="link" data-variant="externo" href="{url}" target="_blank" rel="noopener"><span>Ver o projeto<span class="sr">, {nome}, em outro site</span></span> <i aria-hidden="true">↗</i></a>'
+            if url else '<p class="card__breve">Em breve</p>')
     return f"""<article class="card" data-variant="projeto">
     {icone(pre, icone_, 56, cor="lime")}
     <p class="t-rotulo">Projeto 0{n}</p>
@@ -541,7 +545,7 @@ def cartao_projeto(pre, n, url, icone_, nome, frase):
     <p class="t-apoio">{frase}</p>
     <div class="card__base">
       <ul class="badges" role="list"><li><span class="badge" data-variant="tinta">Feito com Claude Code</span></li></ul>
-      <a class="link" data-variant="externo" href="{url}" target="_blank" rel="noopener"><span>Ver o projeto<span class="sr">, {nome}, em outro site</span></span> <i aria-hidden="true">↗</i></a>
+      {acao}
     </div>
   </article>"""
 
@@ -562,4 +566,5 @@ def lista_projetos(pre, revelar=True):
 def links_projetos(classe=""):
     """Os projetos IC como Links externos, para o menu e o rodapé."""
     return "\n".join(f'          <li><a class="link{classe}" data-variant="externo" href="{url}" target="_blank" rel="noopener">{nome} <i aria-hidden="true">↗</i></a></li>'
+                     if url else f'          <li><span class="breve">{nome}<span class="breve__selo">em breve</span></span></li>'
                      for url, _, nome, _ in PROJETOS)
