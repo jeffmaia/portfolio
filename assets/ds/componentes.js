@@ -288,8 +288,10 @@ const duracao = (nome) => parseFloat(getComputedStyle(document.documentElement).
 
 /* ── 6. Carrossel ──────────────────────────────────────────
    Os botões de voltar e avançar da faixa de casos. Andam uma tela de
-   Cartões por vez e se apagam nas pontas. Sem JS eles não aparecem, e
-   a faixa continua rolando de lado.
+   Cartões por vez e se apagam nas pontas. Com mouse a faixa também
+   anda clicando e arrastando, e ao soltar para no Cartão mais perto
+   na direção do gesto. No toque é a rolagem do próprio dedo. Sem JS
+   os botões não aparecem, e a faixa continua rolando de lado.
    ──────────────────────────────────────────────── */
 (() => {
   document.querySelectorAll("[data-carrossel]").forEach((faixa) => {
@@ -316,6 +318,46 @@ const duracao = (nome) => parseFloat(getComputedStyle(document.documentElement).
     volta.addEventListener("click", () => andar(-1));
     segue.addEventListener("click", () => andar(1));
     faixa.addEventListener("scroll", marcar, { passive: true });
+
+    // Arrastar com o mouse. O dedo já rola a faixa sozinho.
+    let inicio = null, arrastou = false;
+    const cards = () => [...faixa.children];
+    function soltar(e) {
+      if (!inicio) return;
+      const dx = e.clientX - inicio.x;
+      inicio = null;
+      if (!arrastou) return;
+      faixa.removeAttribute("data-arrastando");
+      const base = faixa.firstElementChild ? faixa.firstElementChild.offsetLeft : 0;
+      const pontos = cards().map((c) => c.offsetLeft - base);
+      const fim = faixa.scrollWidth - faixa.clientWidth;
+      const agora = faixa.scrollLeft;
+      const alvo = dx < 0
+        ? pontos.find((x) => x > agora + 1) ?? fim
+        : [...pontos].reverse().find((x) => x < agora - 1) ?? 0;
+      faixa.scrollTo({ left: Math.min(alvo, fim), behavior: calmo.matches ? "auto" : "smooth" });
+      setTimeout(() => { arrastou = false; }, 0);
+    }
+    faixa.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      inicio = { x: e.clientX, rolagem: faixa.scrollLeft, id: e.pointerId };
+      arrastou = false;
+    });
+    faixa.addEventListener("pointermove", (e) => {
+      if (!inicio) return;
+      const dx = e.clientX - inicio.x;
+      if (!arrastou && Math.abs(dx) > 5) {
+        arrastou = true;
+        faixa.setAttribute("data-arrastando", "");
+        faixa.setPointerCapture(inicio.id);
+      }
+      if (arrastou) faixa.scrollLeft = inicio.rolagem - dx;
+    });
+    faixa.addEventListener("pointerup", soltar);
+    faixa.addEventListener("pointercancel", soltar);
+    // Um arrasto que começa num link não vira clique nem arrasto do link.
+    faixa.addEventListener("click", (e) => { if (arrastou) { e.preventDefault(); e.stopPropagation(); } }, true);
+    faixa.addEventListener("dragstart", (e) => e.preventDefault());
     addEventListener("resize", marcar);
     marcar();
   });
