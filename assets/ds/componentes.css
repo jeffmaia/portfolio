@@ -29,6 +29,11 @@ html {
   /* O pulo para uma âncora para abaixo do cabeçalho fixo, e não
      embaixo dele. Quem acrescenta outra barra fixa aumenta o valor. */
   scroll-padding-top: var(--rolagem-topo, 88px);
+  /* A página nunca rola de lado. Só blocos como o Carrossel rolam na
+     horizontal, dentro deles. O hidden fica para o Safari que ainda
+     não conhece o clip, e o clip vale onde existe. */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 /* Pular para uma seção ou voltar ao topo rola a página até lá, em
    vez de cortar seco para o destino. */
@@ -1632,7 +1637,7 @@ html:not(.js) .menu-botao { display: none; }
 
 /* Lista de casos. Um Cartão de caso por caso, na ordem da fila, no
    mosaico com dois por linha a partir do tablet. */
-.lista-casos { display: grid; gap: var(--space-24); padding-bottom: var(--space-secao); }
+.lista-casos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); padding-bottom: var(--space-secao); }
 
 /* Individual Contributor. Os projetos que o Jeff constrói com o Claude
    Code, cada um num site próprio. Vem logo depois do hero, com título
@@ -1670,12 +1675,12 @@ html:not(.js) .menu-botao { display: none; }
   color: var(--foreground);
   font-size: var(--text-lead);
   cursor: pointer;
-  transition: opacity var(--dur-media) var(--ease-troca), transform var(--dur-rapida) var(--ease-saida);
+  transition: opacity var(--dur-media) var(--ease-troca), border-color var(--dur-media) var(--ease-troca), transform var(--dur-rapida) var(--ease-saida);
 }
 .carrossel__botao i { font-style: normal; transition: transform var(--dur-media) var(--ease-saida); }
 .carrossel__botao:active { transform: scale(.92); }
 .carrossel__botao:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
-.carrossel__botao:disabled { opacity: .35; cursor: default; }
+.carrossel__botao:disabled { border-style: dashed; opacity: .6; cursor: default; }
 @media (hover: hover) and (pointer: fine) {
   .carrossel__botao[data-carrossel-volta]:not(:disabled):hover i { transform: translateX(-3px); }
   .carrossel__botao[data-carrossel-segue]:not(:disabled):hover i { transform: translateX(3px); }
@@ -1687,12 +1692,29 @@ html:not(.js) .menu-botao { display: none; }
   gap: var(--grade-vao);
   overflow-x: auto;
   min-width: 0;
+  max-width: 100%;
+  /* A faixa é a caixa de referência do que vai posicionado dentro dela,
+     como o texto só para leitor de tela dos Links. Sem isso esse texto
+     escapa do corte da faixa, chega à borda do último Cartão e a página
+     inteira rola de lado no celular. A largura vem só de fora. */
+  position: relative;
+  contain: inline-size;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   padding-bottom: var(--space-16);
 }
 .cards[data-layout="carrossel"] > .card { scroll-snap-align: start; }
+/* Com JS a faixa anda pelos botões, pelo dedo e pelo arrastar do mouse,
+   e a barra de rolagem some. Sem JS ela fica, porque é o jeito de ver
+   que há mais Cartões. */
+html.js .cards[data-layout="carrossel"] { scrollbar-width: none; padding-bottom: 0; }
+html.js .cards[data-layout="carrossel"]::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  html.js .cards[data-layout="carrossel"] { cursor: grab; }
+}
+.cards[data-layout="carrossel"][data-arrastando] { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.cards[data-layout="carrossel"][data-arrastando] a { pointer-events: none; }
 /* Como no mosaico, os Cartões dividem as linhas da faixa (subgrid), e
    as bases no acento saem alinhadas por mais que um título tenha uma
    linha a mais. */
