@@ -520,23 +520,24 @@ def carrossel_casos(pre, revelar=True):
 # Individual Contributor. Projetos que o Jeff desenhou e construiu sozinho
 # com o Claude Code. Cada um tem identidade própria e mora num site dedicado,
 # fora do portfólio, por isso o Link é `externo` e não entra na fila dos casos.
-# PENDENTE. Os endereços de Dieta e Calistenia são marcadores até o Jeff
-# mandar os links. Sem endereço (None) o projeto ainda não está pronto e
-# aparece como "Em breve", sem Link.
+# Cada link leva à história do projeto. Sem endereço (None) o projeto
+# ainda não está pronto e aparece como "Em breve", sem Link.
 PROJETOS = [
-    ("#pendente-link-dieta", "alvo", "Dieta",
-     "Um produto para planejar e acompanhar a&nbsp;alimentação, do&nbsp;primeiro esboço ao&nbsp;ar."),
-    ("#pendente-link-calistenia", "pessoa", "Calistenia",
-     "Um produto para montar e seguir treinos com o&nbsp;peso do&nbsp;corpo, do&nbsp;primeiro esboço ao&nbsp;ar."),
+    ("https://jeffmaia.github.io/dieta/linha-do-tempo/", "alvo", "Dieta",
+     "Meu plano alimentar começou como uma página em&nbsp;HTML e&nbsp;virou o&nbsp;app que eu abro todo dia no&nbsp;celular. "
+     "Foram treze versões, cada uma nascida de&nbsp;um incômodo de&nbsp;uso."),
+    ("https://calistenia-blush.vercel.app/historia/", "pessoa", "Calistenia",
+     "Um app de&nbsp;treino com cara de&nbsp;lousa de&nbsp;box. Nasceu porque o&nbsp;programa de&nbsp;vídeos que eu seguia "
+     "ensinava os movimentos, mas não mostrava se eu estava evoluindo."),
     (None, "grafico", "Financeiro",
-     "Um produto para organizar as&nbsp;finanças pessoais, do&nbsp;primeiro esboço ao&nbsp;ar."),
+     "Um app para organizar as&nbsp;finanças pessoais. A&nbsp;história de&nbsp;por que ele existe chega junto com o&nbsp;site."),
 ]
 PROJETOS_APOIO = ("Além de liderar times, eu&nbsp;construo. Cada projeto tem identidade própria "
                   "e&nbsp;um site que conta como ele foi feito, do&nbsp;primeiro esboço ao&nbsp;ar.")
 
 
 def cartao_projeto(pre, n, url, icone_, nome, frase):
-    acao = (f'<a class="link" data-variant="externo" href="{url}" target="_blank" rel="noopener"><span>Ver o projeto<span class="sr">, {nome}, em outro site</span></span> <i aria-hidden="true">↗</i></a>'
+    acao = (f'<a class="link" data-variant="externo" href="{url}" target="_blank" rel="noopener"><span>Ler a história<span class="sr"> do projeto {nome}, em outro site</span></span> <i aria-hidden="true">↗</i></a>'
             if url else '<p class="card__breve">Em breve</p>')
     return f"""<article class="card" data-variant="projeto">
     {icone(pre, icone_, 56, cor="lime")}
