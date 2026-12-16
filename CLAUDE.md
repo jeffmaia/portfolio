@@ -29,10 +29,13 @@ Se nenhum componente serve, não crie a peça direto na página. Escreva a ficha
 | Ícones adesivo e cenas | `assets/ds/icones/`, `assets/ds/ilustracoes/`, gerados por `ds/icones/gerar.py` e `ds/ilustracoes/gerar.py` |
 | Home | `index.html`, gerado por `ds/prova/home.py` com o hero e a Lista de casos de `ds/prova/comum.py` |
 | Modelo de Caso e páginas de caso | `ds/prova/variacoes/v4.html` e os `case-*.html` já migrados, gerados por `ds/prova/caso.py` com `ds/prova/comum.py` (a v4 pelo `ds/prova/variacoes.py`). O texto e o miolo de cada caso moram em `ds/prova/casos/`, e o HTML das peças que levam conteúdo em `ds/prova/pecas.py`, que a vitrine também usa |
+| Versão em inglês | `en/`, gerada por `ds/prova/ingles.py` a partir dos mesmos geradores, com a tradução em `ds/prova/textos_en.py`. O seletor PT e EN do Cabeçalho tem ficha em `ds/fichas/idioma.md` |
 | Vitrine das peças ao vivo, onda a onda | `ds/vitrine/index.html`, com a peça sozinha em `ds/vitrine/amostra/`, a peça aplicada numa página em `ds/vitrine/palco/` (mostrada dentro da ficha) e as fichas em HTML em `ds/vitrine/fichas/`, tudo gerado por `ds/vitrine/gerar.py`. O quadro usa `ds/vitrine/vitrine.js`. Estudos de direção de uma peça ficam em `ds/vitrine/estudo/`, gerados por `ds/vitrine/estudo.py` (o do Passos), `ds/vitrine/estudo_barras.py` (o das barras do Gráfico) e `ds/vitrine/estudo_hero.py` (o do hero, com as imagens tiradas por `ds/vitrine/fotografar.mjs`). As prévias do grupo Site no artifact do Jeff DS saem das amostras, por `ds/vitrine/artifact.py` |
 | Contraste e porquês do site antigo | `ds/CONTRASTE.md`, `ds/PORQUES.md` |
 
 O que vem de um gerador se muda no gerador, nunca no HTML gerado.
+
+O site existe em português e em inglês. Mudou um texto em português, atualize o par dele em `ds/prova/textos_en.py` e rode `python3 ds/prova/ingles.py`. Se faltar tradução, o gerador para e lista os trechos.
 
 ## Regras que valem para o site inteiro
 

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-acento="lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js");try{if(performance.getEntriesByType("navigation")[0].type==="back_forward")document.documentElement.classList.add("volta")}catch(e){}</script>
+<title>Product and design process with Claude at the center · Jeff Maia</title>
+<meta name="description" content="The biggest change wasn't switching tools. It was realizing how many meetings existed only because nobody had a better way to turn a conversation into a deliverable. Discovery went from up to two months to about one week, and weekly refinement from four or five hours to thirty or forty minutes.">
+<script src="../assets/analytics.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='14' fill='%23edfe5e' stroke='%23000' stroke-width='6'/%3E%3Ctext x='50' y='74' font-family='Impact, Anton, sans-serif' font-size='62' text-anchor='middle' fill='%23000'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/ds/tokens.css">
+<link rel="stylesheet" href="../assets/ds/componentes.css">
+
+</head>
+<body>
+<div class="carga" aria-hidden="true">
+  <div class="carga__quadro">
+    <svg class="carga__tela" viewBox="0 0 240 300" fill="none">
+      <g class="carga__esboco" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 10C70 6 160 12 232 8c4 82-2 202 2 284-74 4-164-2-228 2 4-84-2-204 2-284Z"/>
+        <path d="M24 40c66-3 126 3 192-1 2 31-2 61 1 89-67 3-127-2-194 2 3-30-1-60 1-90Z"/>
+        <path d="M26 42l188 84M214 41L25 128"/>
+        <path d="M24 152c56-3 106 3 156-2M24 168c46-3 86 2 116-2"/>
+        <path d="M24 192c36-3 66 2 88-1 2 29-2 54 1 77-33 3-63-2-91 2 3-26-1-54 2-78Z"/>
+        <path d="M128 192c32-3 62 2 88-1 2 29-2 54 1 77-27 3-57-2-90 2 3-26-1-54 1-78Z"/>
+      </g>
+      <g class="carga__camada carga__camada--grade" stroke="#000" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round">
+        <path d="M20 22v262M85 22v262M155 22v262M220 22v262M12 140h216"/>
+      </g>
+      <g class="carga__camada carga__camada--componentes" stroke="#000" stroke-width="2">
+        <rect x="2" y="2" width="236" height="296" rx="12"/>
+        <rect x="20" y="36" width="200" height="96" rx="8"/>
+        <rect x="36" y="104" width="64" height="18" rx="9"/>
+        <rect x="20" y="186" width="94" height="86" rx="8"/>
+        <rect x="126" y="186" width="94" height="86" rx="8"/>
+      </g>
+      <g class="carga__camada carga__camada--textos" fill="#000">
+        <rect x="36" y="50" width="122" height="10" rx="3"/>
+        <rect x="36" y="66" width="84" height="10" rx="3"/>
+        <rect x="36" y="84" width="104" height="5" rx="2.5"/>
+        <rect x="48" y="110" width="40" height="5" rx="2.5"/>
+        <rect x="20" y="148" width="148" height="6" rx="3"/>
+        <rect x="20" y="162" width="102" height="6" rx="3"/>
+        <rect x="32" y="204" width="56" height="6" rx="3"/>
+        <rect x="32" y="216" width="44" height="5" rx="2.5"/>
+        <rect x="138" y="204" width="56" height="6" rx="3"/>
+        <rect x="138" y="216" width="66" height="5" rx="2.5"/>
+      </g>
+      <g class="carga__camada carga__camada--cores">
+        <rect class="carga__cor" x="20" y="36" width="200" height="96" rx="8"/>
+        <rect x="36" y="104" width="64" height="18" rx="9" fill="#edfe5e"/>
+        <rect x="126" y="186" width="94" height="86" rx="8" fill="#dee5dd"/>
+      </g>
+    </svg>
+    <div class="carga__barra"><i></i></div>
+  </div>
+</div>
+
+<a class="pular" href="#conteudo">Skip to&nbsp;the&nbsp;case</a>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="marca" href="index.html" aria-label="Jeff Maia, Product Design Manager">
+      <b>Jeff Maia</b><span>Product Design Manager</span>
+    </a>
+    <div class="header__acoes">
+      <nav class="idioma" aria-label="Language"><ul class="idioma__lista" role="list"><li><a class="idioma__item" href="../case-processo.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">PT</span><span class="sr">Português</span></a></li><li><span class="idioma__item" aria-current="true" lang="en"><span aria-hidden="true">EN</span><span class="sr">English</span></span></li></ul></nav>
+      <button class="menu-botao" type="button" data-sheet-botao aria-expanded="false" aria-controls="menu">
+      <span class="menu-botao__icone" aria-hidden="true"><i></i><i></i></span>
+      <span class="menu-botao__rotulos"><span>Menu</span><span>Close</span></span>
+    </button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="menu">
+  <nav class="container sheet__inner" aria-label="Main">
+    <ul class="sheet__lista">
+      <li><a class="sheet__item" href="index.html"><span>Home</span></a></li>
+      <li><a class="sheet__item" href="case-processo.html" aria-current="page"><span>Process with&nbsp;AI</span></a></li>
+      <li><a class="sheet__item" href="case-design-system.html"><span>Design system</span></a></li>
+      <li><a class="sheet__item" href="case-omnichat.html"><span>Omnichat</span></a></li>
+      <li><a class="sheet__item" href="case-inpulse.html"><span>Inpulse</span></a></li>
+      <li><a class="sheet__item" href="case-mapa-experiencia.html"><span>Experience map</span></a></li>
+    </ul>
+    <div class="sheet__contato sheet__projetos">
+      <p class="t-rotulo">Individual Contributor</p>
+      <ul class="sheet__secundaria">
+          <li><a class="link" data-variant="externo" href="https://jeffmaia.github.io/dieta/linha-do-tempo/en/" target="_blank" rel="noopener">Diet <i aria-hidden="true">↗</i></a></li>
+          <li><a class="link" data-variant="externo" href="https://calistenia-blush.vercel.app/historia/en/" target="_blank" rel="noopener">Calisthenics <i aria-hidden="true">↗</i></a></li>
+          <li><span class="breve">Finance<span class="breve__selo">coming soon</span></span></li>
+      </ul>
+    </div>
+    <div class="sheet__contato">
+      <p class="t-rotulo">Contact</p>
+      <ul class="sheet__secundaria">
+        <li><a class="link" data-variant="externo" href="https://www.linkedin.com/in/maiajeff/" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a></li>
+        <li><a class="link" data-variant="externo" href="https://wa.me/5511977346175" target="_blank" rel="noopener">WhatsApp <i aria-hidden="true">↗</i></a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<main id="conteudo" class="container caso">
+  <nav class="sumario" data-sumario aria-label="In this case">
+    <p class="t-rotulo sumario__titulo">In&nbsp;this case</p>
+    <ol class="sumario__lista" id="sumario-lista"><li><a class="sumario__item" href="#contexto"><img class="icone" src="../assets/ds/icones/robo-lime.svg" alt="" width="32" height="32"><span class="sumario__num">01</span><span class="sumario__nome">Context</span></a></li><li><a class="sumario__item" href="#problema"><img class="icone" src="../assets/ds/icones/alerta-lime.svg" alt="" width="32" height="32"><span class="sumario__num">02</span><span class="sumario__nome">The&nbsp;problem</span></a></li><li><a class="sumario__item" href="#fluxo"><img class="icone" src="../assets/ds/icones/camadas-lime.svg" alt="" width="32" height="32"><span class="sumario__num">03</span><span class="sumario__nome">What we&nbsp;did</span></a></li><li><a class="sumario__item" href="#rituais"><img class="icone" src="../assets/ds/icones/calendario-lime.svg" alt="" width="32" height="32"><span class="sumario__num">04</span><span class="sumario__nome">Rituals</span></a></li><li><a class="sumario__item" href="#lideranca"><img class="icone" src="../assets/ds/icones/pessoa-lime.svg" alt="" width="32" height="32"><span class="sumario__num">05</span><span class="sumario__nome">Leadership</span></a></li><li><a class="sumario__item" href="#funil"><img class="icone" src="../assets/ds/icones/rota-lime.svg" alt="" width="32" height="32"><span class="sumario__num">06</span><span class="sumario__nome">The&nbsp;new funnel</span></a></li><li><a class="sumario__item" href="#antes-e-depois"><img class="icone" src="../assets/ds/icones/dialogo-lime.svg" alt="" width="32" height="32"><span class="sumario__num">07</span><span class="sumario__nome">Before and&nbsp;after</span></a></li><li><a class="sumario__item" href="#resultado"><img class="icone" src="../assets/ds/icones/grafico-lime.svg" alt="" width="32" height="32"><span class="sumario__num">08</span><span class="sumario__nome">Result</span></a></li></ol>
+    <button class="sumario__botao" type="button" aria-expanded="false" aria-controls="sumario-lista" hidden><span class="sr">Sections of&nbsp;this case</span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span></button>
+    <span class="sumario__aviso" aria-hidden="true"></span>
+  </nav>
+
+  <div>
+    <header class="topo">
+      <div class="topo__texto"><ul class="badges" role="list"><li><span class="badge">AX</span></li><li><span class="badge">Product and&nbsp;design process</span></li><li><span class="badge" data-variant="acento">AI in&nbsp;the&nbsp;workflow</span></li></ul><h1 class="t-display">Product and&nbsp;design process with&nbsp;Claude at&nbsp;the&nbsp;center</h1><p class="t-sub">The&nbsp;biggest change wasn't switching tools. It&nbsp;was realizing how many meetings existed only because nobody had a&nbsp;better way to&nbsp;turn a&nbsp;conversation into&nbsp;a&nbsp;deliverable.</p></div>
+      <div class="card topo__ficha" data-variant="muted"><p class="t-rotulo card__titulo">Project at&nbsp;a&nbsp;glance</p><dl class="ficha"><div><dt>Duration</dt><dd>1 month to&nbsp;validate the&nbsp;new design, which keeps evolving</dd></div><div><dt>Jeff</dt><dd>I led the&nbsp;product and&nbsp;design process, connecting delivery, GA and&nbsp;GTM</dd></div><div><dt>Team</dt><dd>Product, design, engineering and&nbsp;data</dd></div></dl></div>
+      <div class="card topo__salto" data-variant="acento"><div class="stat " data-variant="salto">
+  <span class="stat__antes"><span class="sr">From </span>2 months</span>
+  <span class="stat__valor"><span class="sr">to </span>1 week</span>
+  <p class="stat__frase">Discovery dropped from&nbsp;one or&nbsp;two months to&nbsp;about one week. In&nbsp;the&nbsp;same design, weekly refinement went from&nbsp;four or&nbsp;five hours to&nbsp;thirty or&nbsp;forty minutes.</p>
+</div><img class="ilustracao" src="../assets/ds/ilustracoes/processo-salto.svg" alt="" width="640" height="640" ></div>
+    </header>
+
+    <section class="section" id="contexto" aria-labelledby="contexto-rotulo">
+      <p class="section__rotulo t-rotulo" id="contexto-rotulo" data-revelar>01 · Context</p>
+      <p class="t-lead prosa" data-revelar>Omni sells conversational agents to&nbsp;retail. Configuring these agents takes a&nbsp;lot of&nbsp;trial and&nbsp;error until the&nbsp;conversation works well in&nbsp;production, and&nbsp;our&nbsp;process couldn't keep up with&nbsp;that pace.</p>
+    </section>
+
+    <section class="section" id="problema" aria-labelledby="problema-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>02 · The&nbsp;problem</p>
+      <h2 class="t-titulo" id="problema-titulo" data-revelar>Two bottlenecks at&nbsp;once</h2>
+      <ul class="steps" data-layout="par" data-revelar><li class="step"><img class="icone step__icone" src="../assets/ds/icones/dialogo-lime.svg" alt="" width="64" height="64"><h3 class="step__titulo">The&nbsp;work lived in&nbsp;meetings</h3><p>We&nbsp;discussed well and&nbsp;decided well. Then someone had to&nbsp;turn it&nbsp;into&nbsp;a&nbsp;PRD, a&nbsp;story, a&nbsp;report and&nbsp;a&nbsp;prototype. That someone was always slow.</p></li><li class="step"><img class="icone step__icone" src="../assets/ds/icones/calendario-lime.svg" alt="" width="64" height="64"><h3 class="step__titulo">Upfront assurance cost weeks</h3><p>Since building was expensive, almost all validation happened before development. It&nbsp;made sense, and&nbsp;it&nbsp;ate up weeks.</p></li></ul>
+    </section>
+
+    <section class="section" id="fluxo" aria-labelledby="fluxo-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>03 · What we&nbsp;did</p>
+      <h2 class="t-titulo" id="fluxo-titulo" data-revelar>From&nbsp;transcript to&nbsp;deliverable</h2>
+      <ol class="steps" data-layout="estagios" data-revelar><li class="step"><img class="icone step__icone" src="../assets/ds/icones/dialogo-lime.svg" alt="" width="64" height="64"><span class="t-rotulo">Input</span><h3 class="step__titulo">Ritual transcripts</h3><p>What the&nbsp;team already said in&nbsp;meetings, now captured as&nbsp;raw material.</p></li><li class="step"><img class="icone step__icone" src="../assets/ds/icones/robo-lime.svg" alt="" width="64" height="64"><span class="t-rotulo">Layer</span><h3 class="step__titulo">Skills in&nbsp;Claude</h3><p>Skills we&nbsp;created read the&nbsp;transcript and&nbsp;return the&nbsp;drafts.</p></li><li class="step"><img class="icone step__icone" src="../assets/ds/icones/janela-lime.svg" alt="" width="64" height="64"><span class="t-rotulo">Output</span><h3 class="step__titulo">The&nbsp;drafts</h3><ul class="step__lista"><li>Product vision</li><li>PRD</li><li>User stories</li><li>Usability report</li><li>Prototype</li></ul></li></ol>
+      <div class="callout" data-variant="atrito" data-revelar>
+  <img class="icone" src="../assets/ds/icones/alerta-lime.svg" alt="" width="48" height="48">
+  <h3>The&nbsp;first attempt wasn't this one</h3>
+  <div class="prosa"><p>Everyone used Claude their own way, and&nbsp;we&nbsp;started producing documents faster and&nbsp;aligning less. Two PRDs in&nbsp;the&nbsp;same week with&nbsp;different structures, and&nbsp;engineering asking which one was the&nbsp;standard. There wasn't one.</p><p>The&nbsp;shared skill was born to&nbsp;fix that, not&nbsp;as&nbsp;an&nbsp;efficiency idea.</p></div>
+</div>
+      <div class="tabs" data-tabs data-revelar>
+  <div class="tabs__lista" aria-label="The drafts" aria-orientation="vertical"><button class="tab" type="button" role="tab" id="rascunho-visao" aria-controls="rascunho-painel-visao"><img class="icone-inline" src="../assets/ds/icones/lampada-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">01</span>Product vision</button><button class="tab" type="button" role="tab" id="rascunho-prd" aria-controls="rascunho-painel-prd"><img class="icone-inline" src="../assets/ds/icones/lapis-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">02</span>PRD</button><button class="tab" type="button" role="tab" id="rascunho-us" aria-controls="rascunho-painel-us"><img class="icone-inline" src="../assets/ds/icones/janela-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">03</span>User stories</button><button class="tab" type="button" role="tab" id="rascunho-usabilidade" aria-controls="rascunho-painel-usabilidade"><img class="icone-inline" src="../assets/ds/icones/lupa-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">04</span>Usability report</button><button class="tab" type="button" role="tab" id="rascunho-prototipo" aria-controls="rascunho-painel-prototipo"><img class="icone-inline" src="../assets/ds/icones/celular-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">05</span>Prototype</button></div>
+  <div class="tabs__paineis"><div class="tabs__painel" id="rascunho-painel-visao" tabindex="0">
+  <h3 class="tabs__painel-titulo"><img class="icone-inline" src="../assets/ds/icones/lampada-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">01</span>Product vision</h3>
+  <p><strong>Becomes direction before it&nbsp;becomes backlog.</strong> The&nbsp;skill reads the&nbsp;ritual transcript and&nbsp;returns a&nbsp;draft of&nbsp;the&nbsp;vision. The&nbsp;team reviews and&nbsp;adjusts it, instead of&nbsp;writing from&nbsp;scratch after the&nbsp;conversation.</p>
+</div><div class="tabs__painel" id="rascunho-painel-prd" tabindex="0">
+  <h3 class="tabs__painel-titulo"><img class="icone-inline" src="../assets/ds/icones/lapis-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">02</span>PRD</h3>
+  <p><strong>Arrives ready for&nbsp;discussion, not&nbsp;for&nbsp;writing.</strong> With&nbsp;the&nbsp;PRD already drafted, Planning stopped being a&nbsp;weekly ritual. It&nbsp;happens on&nbsp;demand, and&nbsp;most of&nbsp;it&nbsp;is&nbsp;asynchronous.</p>
+</div><div class="tabs__painel" id="rascunho-painel-us" tabindex="0">
+  <h3 class="tabs__painel-titulo"><img class="icone-inline" src="../assets/ds/icones/janela-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">03</span>User stories</h3>
+  <p><strong>Land on&nbsp;the&nbsp;Kanban board already documented.</strong> Refinement became clearing up questions about what's already written in&nbsp;the&nbsp;story and&nbsp;designed in&nbsp;the&nbsp;prototype. That's what cut the&nbsp;ritual from&nbsp;four hours to&nbsp;forty minutes.</p>
+</div><div class="tabs__painel" id="rascunho-painel-usabilidade" tabindex="0">
+  <h3 class="tabs__painel-titulo"><img class="icone-inline" src="../assets/ds/icones/lupa-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">04</span>Usability report</h3>
+  <p><strong>Analysis instead of&nbsp;a&nbsp;test round.</strong> Claude flags flow problems consistently, using Norman and&nbsp;Nielsen heuristics plus what we&nbsp;already know about Omni's audience.</p>
+</div><div class="tabs__painel" id="rascunho-painel-prototipo" tabindex="0">
+  <h3 class="tabs__painel-titulo"><img class="icone-inline" src="../assets/ds/icones/celular-lime.svg" alt="" width="32" height="32"><span class="t-rotulo">05</span>Prototype</h3>
+  <p><strong>Born already built and&nbsp;goes straight to&nbsp;engineering.</strong> The&nbsp;prototype comes out of&nbsp;Claude Design and&nbsp;goes to&nbsp;Claude Code, where engineering takes over. Design uses Claude Code to&nbsp;keep the&nbsp;library true to&nbsp;the&nbsp;one in&nbsp;code, which is&nbsp;the&nbsp;main reference.</p>
+</div></div>
+</div>
+    </section>
+
+    <section class="section" id="rituais" aria-labelledby="rituais-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>04 · Rituals</p>
+      <h2 class="t-titulo" id="rituais-titulo" data-revelar>We&nbsp;moved from&nbsp;Scrum to&nbsp;Kanban</h2>
+      <div class="prosa" data-revelar><p>With&nbsp;the&nbsp;draft ready before the&nbsp;meeting, what was left for&nbsp;the&nbsp;agenda was questions, not&nbsp;writing.</p></div>
+      <ul class="steps" data-layout="ritos" data-revelar><li class="step"><div class="step__topo"><img class="icone step__icone" src="../assets/ds/icones/calendario-lime.svg" alt="" width="40" height="40"><h3 class="step__titulo">Planning</h3></div><p>Now asynchronous and&nbsp;on&nbsp;demand, no&nbsp;longer a&nbsp;weekly ritual.</p></li><li class="step"><div class="step__topo"><img class="icone step__icone" src="../assets/ds/icones/pessoa-lime.svg" alt="" width="40" height="40"><h3 class="step__titulo">Daily</h3></div><p>Engineering only now. Product joins when needed.</p></li><li class="step"><div class="step__topo"><img class="icone step__icone" src="../assets/ds/icones/lupa-lime.svg" alt="" width="40" height="40"><h3 class="step__titulo">Refinement</h3></div><p>From&nbsp;4 hours to&nbsp;40 minutes, because it&nbsp;became clearing up questions about what's already written.</p></li></ul>
+      <div class="prosa" data-revelar><p>We&nbsp;cut back a&nbsp;lot on&nbsp;usability testing, because Claude started flagging flow problems consistently, using Norman and&nbsp;Nielsen heuristics plus what we&nbsp;already know about our&nbsp;audience.</p></div>
+      <div class="callout" data-variant="atrito" data-revelar>
+  <img class="icone" src="../assets/ds/icones/alerta-lime.svg" alt="" width="48" height="48">
+  <h3>Here I cut too fast</h3>
+  <div class="prosa"><p>The&nbsp;analysis caught every interface pattern and&nbsp;missed the&nbsp;one thing blocking an&nbsp;agent setup flow, which was the&nbsp;name of&nbsp;a&nbsp;field in&nbsp;the&nbsp;vocabulary of&nbsp;people who work inside a&nbsp;retailer. Heuristics don't catch domain language.</p><p>Today the&nbsp;rule is&nbsp;that testing with&nbsp;people remains mandatory when a&nbsp;deliverable brings new vocabulary or&nbsp;changes a&nbsp;mental model.</p></div>
+</div>
+    </section>
+
+    <section class="section" id="lideranca" aria-labelledby="lideranca-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>05 · Leadership</p>
+      <h2 class="t-titulo" id="lideranca-titulo" data-revelar>The&nbsp;hardest conversation wasn't about tools</h2>
+      <div class="callout" data-revelar>
+  <p class="callout__frase">What's left for&nbsp;us?</p>
+  <p class="callout__legenda">The&nbsp;question the&nbsp;team asked once it&nbsp;became clear that the&nbsp;first draft of&nbsp;the&nbsp;document and&nbsp;the&nbsp;first screen would come out automatically.</p>
+</div>
+      <div class="prosa" data-revelar><p>I answered with&nbsp;productivity, showing the&nbsp;time it&nbsp;freed up in&nbsp;the&nbsp;week, and&nbsp;it&nbsp;was the&nbsp;wrong answer. Nobody calms down hearing they'll produce faster when the&nbsp;question is&nbsp;whether they still need to&nbsp;exist.</p><p>For&nbsp;a&nbsp;few weeks the&nbsp;team used the&nbsp;skills at&nbsp;the&nbsp;bare minimum, delivering just enough and&nbsp;improving nothing.</p><p>What unlocked it&nbsp;was changing the&nbsp;criteria before the&nbsp;routine. I stopped evaluating deliverables and&nbsp;started evaluating decisions. Which opportunity gets in, where friction is&nbsp;worth keeping, when the&nbsp;field is&nbsp;right and&nbsp;the&nbsp;name is&nbsp;wrong.</p></div>
+    </section>
+
+    <section class="section" id="funil" aria-labelledby="funil-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>06 · The&nbsp;new funnel</p>
+      <h2 class="t-titulo" id="funil-titulo" data-revelar>Five phases, from&nbsp;signal to&nbsp;after launch</h2>
+      <ol class="steps" data-layout="funil" data-revelar><li class="step" style="--i: 0"><img class="icone step__icone" src="../assets/ds/icones/lupa-lime.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">01</span><h3 class="step__titulo">Opportunity identification</h3><p>Product data, research and&nbsp;feedback channels feed an&nbsp;opportunity tree that makes it&nbsp;easier to&nbsp;choose what goes on&nbsp;the&nbsp;agenda.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> Product and&nbsp;design, with&nbsp;data feeding the&nbsp;tree.</p></li><li class="step" style="--i: 1"><img class="icone step__icone" src="../assets/ds/icones/alvo-lime.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">02</span><h3 class="step__titulo">Validating desirability and&nbsp;differentiation</h3><p>We&nbsp;confirm the&nbsp;bet makes sense before the&nbsp;team spends time designing the&nbsp;solution.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> Product and&nbsp;design.</p></li><li class="step" style="--i: 2"><img class="icone step__icone" src="../assets/ds/icones/lapis-lime.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">03</span><h3 class="step__titulo">Definition and&nbsp;prototyping</h3><p>This is&nbsp;where most of&nbsp;the&nbsp;solution is&nbsp;born. The&nbsp;prototype comes out already built and&nbsp;goes to&nbsp;engineering with&nbsp;no&nbsp;translation step in&nbsp;between.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> Product, design and&nbsp;engineering, with&nbsp;prototyping shared among the&nbsp;three.</p></li><li class="step" style="--i: 3"><img class="icone step__icone" src="../assets/ds/icones/celular-lime.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">04</span><h3 class="step__titulo">Delivery</h3><p>Alpha with&nbsp;engineering, which ensures what was built works. Beta, open or&nbsp;closed, validating the&nbsp;experiment before opening it&nbsp;to&nbsp;everyone.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> Engineering in&nbsp;alpha, the&nbsp;whole team in&nbsp;beta.</p></li><li class="step" style="--i: 4"><img class="icone step__icone" src="../assets/ds/icones/grafico-lime.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">05</span><h3 class="step__titulo">After launch</h3><p>The&nbsp;focus shifts to&nbsp;satisfaction and&nbsp;adoption. Qualitative validation comes in&nbsp;when quantitative data shows a&nbsp;deviation from&nbsp;what was expected.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> Product, design and&nbsp;data, together with&nbsp;GA and&nbsp;GTM.</p></li></ol>
+      <p class="t-lead prosa" data-revelar>The&nbsp;Design System runs alongside the&nbsp;funnel.</p>
+      <div class="prosa" data-revelar><p>In&nbsp;parallel to&nbsp;the&nbsp;funnel runs the&nbsp;Design System flow, with&nbsp;components approved directly in&nbsp;code before going up to&nbsp;GitHub.</p><p>Today areas outside design also prototype, CS included, which opened an&nbsp;internal discussion about control. I solved it&nbsp;by&nbsp;separating what each prototype can promise, not&nbsp;by&nbsp;restricting who creates.</p></div>
+      <ol class="steps" data-layout="trilha" data-revelar><li class="step"><img class="icone step__icone" src="../assets/ds/icones/lampada-lime.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">01</span><h3 class="step__titulo">Creation</h3><p>A&nbsp;new component is&nbsp;born from&nbsp;a&nbsp;product need.</p></li><li class="step"><img class="icone step__icone" src="../assets/ds/icones/olho-lime.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">02</span><h3 class="step__titulo">Behavior and&nbsp;usage</h3><p>A&nbsp;definition written with&nbsp;Claude's reading in&nbsp;mind too.</p></li><li class="step"><img class="icone step__icone" src="../assets/ds/icones/verifica-lime.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">03</span><h3 class="step__titulo">Approval in&nbsp;code</h3><p>Validation directly in&nbsp;code, before going up to&nbsp;the&nbsp;GitHub repository.</p></li></ol>
+    </section>
+
+    <section class="section" id="antes-e-depois" aria-labelledby="antes-e-depois-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>07 · Before and&nbsp;after</p>
+      <h2 class="t-titulo" id="antes-e-depois-titulo" data-revelar>The&nbsp;same team, with&nbsp;the&nbsp;axis of&nbsp;the&nbsp;work shifted</h2>
+      <table class="compare" data-variant="confronto" role="table" data-revelar>
+  <caption class="sr">The&nbsp;team's work before and&nbsp;after, across four dimensions</caption>
+  <thead>
+    <tr role="row">
+      <th role="columnheader" scope="col"><span class="t-rotulo">Dimension</span></th>
+      <th role="columnheader" scope="col"><span class="badge">Before</span></th>
+      <th role="columnheader" scope="col"><span class="badge">After</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr role="row">
+      <th role="rowheader" scope="row">Prototyping</th>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">Before</span>Concentrated in&nbsp;design</td>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">After</span>Shared among product, design and&nbsp;engineering</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Qualitative validation</th>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">Before</span>Almost always before development</td>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">After</span>After launch, when data shows a&nbsp;deviation from&nbsp;what was expected</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Rituals</th>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">Before</span>Long and&nbsp;on&nbsp;the&nbsp;calendar</td>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">After</span>Short and&nbsp;asynchronous</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">A/B tests</th>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">Before</span>Few variations, because each one was expensive to&nbsp;build</td>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">After</span>Many variations, because building became fast and&nbsp;cheap</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section class="section" id="resultado" aria-labelledby="resultado-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>08 · Result</p>
+      <h2 class="t-titulo" id="resultado-titulo" data-revelar>Time freed up exactly where the&nbsp;product needs experimentation</h2>
+      <div class="prosa" data-revelar><p>And&nbsp;far more experiments running, which is&nbsp;what decides the&nbsp;quality of&nbsp;the&nbsp;conversation in&nbsp;production.</p><p>Design still reviews everything that becomes a&nbsp;PR.</p></div>
+      <figure class="chart" data-variant="barras" data-revelar>
+  <figcaption class="t-rotulo">Time before and&nbsp;after</figcaption>
+  <div class="chart__grupos"><div class="chart__grupo" data-sentido="queda" style="--antes: 100; --depois: 12.5"><h3 class="chart__nome">Discovery</h3><dl class="chart__marcos"><div class="chart__marco" data-ponto="antes"><dt class="t-rotulo">Before</dt><dd class="chart__valor">1 to&nbsp;2 months</dd></div><div class="chart__marco" data-ponto="depois"><dt class="t-rotulo">After</dt><dd class="chart__valor"><span aria-hidden="true">~</span><span class="sr">about </span>1 week</dd></div></dl><div class="chart__barra" aria-hidden="true"><div class="chart__trilho"><span class="chart__antes"></span><span class="chart__preenche"></span></div></div></div><div class="chart__grupo" data-sentido="queda" style="--antes: 100; --depois: 13"><h3 class="chart__nome">Weekly refinement</h3><dl class="chart__marcos"><div class="chart__marco" data-ponto="antes"><dt class="t-rotulo">Before</dt><dd class="chart__valor">4 to&nbsp;5 h</dd></div><div class="chart__marco" data-ponto="depois"><dt class="t-rotulo">After</dt><dd class="chart__valor">30 to&nbsp;40 min</dd></div></dl><div class="chart__barra" aria-hidden="true"><div class="chart__trilho"><span class="chart__antes"></span><span class="chart__preenche"></span></div></div></div></div>
+  <p class="chart__chave" aria-hidden="true"><span><span class="chart__amostra" data-tom="muted"></span>Before</span><span><span class="chart__amostra" data-tom="cheio"></span>After</span></p>
+</figure>
+      <div class="callout" data-variant="atrito" data-revelar>
+  <img class="icone" src="../assets/ds/icones/alerta-lime.svg" alt="" width="48" height="48">
+  <h3>The&nbsp;math was being read backwards</h3>
+  <div class="prosa"><p>A&nbsp;number like that also brings the&nbsp;question I didn't want to&nbsp;get, whether it&nbsp;can be done with&nbsp;fewer people. The&nbsp;bottleneck was never producing documents, it&nbsp;was deciding with&nbsp;enough information.</p><p>What we&nbsp;gained wasn't one fewer role, it&nbsp;was one more bet in&nbsp;the&nbsp;same quarter. And&nbsp;more bets require more people who know how to&nbsp;judge results.</p></div>
+</div>
+      <div class="cards" data-layout="mosaico" data-revelar><div class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/calendario-lime.svg" alt="" width="48" height="48"><div class="stat"><span class="stat__valor">Kanban</span><p class="stat__frase">instead of&nbsp;Scrum, with&nbsp;Planning only when needed</p></div></div><div class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/verifica-lime.svg" alt="" width="48" height="48"><div class="stat"><span class="stat__valor">100%</span><p class="stat__frase">of&nbsp;PRs go through design review</p></div></div></div>
+      <div class="callout superficie-tinta" data-revelar>
+  <span class="badge" data-variant="acento">What I take from&nbsp;this</span>
+  <p class="callout__frase">Design work is&nbsp;no&nbsp;longer drawing the&nbsp;screen first.</p>
+  <p class="prosa">It's deciding, among so&nbsp;many things AI already generates on&nbsp;its&nbsp;own, where human attention still makes a&nbsp;difference.</p>
+</div>
+      <div class="fechamento" data-revelar>
+  <p class="prosa">This design is&nbsp;still being built at&nbsp;Omni. If you'd like to&nbsp;understand how to&nbsp;apply something similar in&nbsp;your team, <a class="link" href="https://wa.me/5511977346175" target="_blank" rel="noopener">message me on&nbsp;WhatsApp</a> or&nbsp;see the&nbsp;next case.</p>
+  <a class="button" href="case-design-system.html">Next case, Design system <span aria-hidden="true">→</span></a>
+</div>
+    </section>
+  </div>
+</main>
+<footer class="footer superficie-tinta">
+  <div class="container">
+    <div class="footer__grade">
+      <div class="footer__chamada">
+        <h2 class="t-titulo">Want to&nbsp;talk about a&nbsp;similar problem?</h2>
+        <a class="button" href="https://wa.me/5511977346175" target="_blank" rel="noopener">WhatsApp +55 11 97734-6175 <span aria-hidden="true">↗</span></a>
+        <a class="link" data-variant="externo" href="https://www.linkedin.com/in/maiajeff/" target="_blank" rel="noopener">linkedin.com/in/maiajeff <i aria-hidden="true">↗</i></a>
+      </div>
+      <nav class="footer__col" aria-label="Pages">
+        <p class="t-rotulo">Pages</p>
+        <ul>
+          <li><a class="link" href="index.html">Home</a></li>
+          <li><a class="link" href="case-processo.html" aria-current="page">Process with&nbsp;AI</a></li>
+          <li><a class="link" href="case-design-system.html">Design system</a></li>
+          <li><a class="link" href="case-omnichat.html">Omnichat</a></li>
+          <li><a class="link" href="case-inpulse.html">Inpulse</a></li>
+          <li><a class="link" href="case-mapa-experiencia.html">Experience map</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Individual Contributor">
+        <p class="t-rotulo">Individual Contributor</p>
+        <ul>
+          <li><a class="link" data-variant="externo" href="https://jeffmaia.github.io/dieta/linha-do-tempo/en/" target="_blank" rel="noopener">Diet <i aria-hidden="true">↗</i></a></li>
+          <li><a class="link" data-variant="externo" href="https://calistenia-blush.vercel.app/historia/en/" target="_blank" rel="noopener">Calisthenics <i aria-hidden="true">↗</i></a></li>
+          <li><span class="breve">Finance<span class="breve__selo">coming soon</span></span></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__meta">
+      <span class="t-rotulo">Jeff Maia · São Paulo, Brazil</span>
+      <a class="link" data-variant="topo" href="#top">Back to&nbsp;top <i aria-hidden="true">↑</i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/ds/componentes.js"></script>
+</body>
+</html>

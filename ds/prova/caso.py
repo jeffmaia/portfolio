@@ -53,9 +53,10 @@ def main(pre, d=omnichat):
 </main>"""
 
 
-def pagina(d):
-    return (c.cabeca("", d.TITULO_PAGINA, descricao=d.DESCRICAO, acento=d.ACENTO) + c.CARGA
-            + c.cabecalho("", d.ARQUIVO, atual=d.ARQUIVO) + main("", d) + c.rodape("", d.ARQUIVO, atual=d.ARQUIVO))
+def pagina(d, pre=""):
+    """`pre` é "../" na versão em inglês, que mora em en/."""
+    return (c.cabeca(pre, d.TITULO_PAGINA, descricao=d.DESCRICAO, acento=d.ACENTO) + c.CARGA
+            + c.cabecalho(pre, d.ARQUIVO, atual=d.ARQUIVO, idioma=True) + main(pre, d) + c.rodape(pre, d.ARQUIVO, atual=d.ARQUIVO))
 
 
 if __name__ == "__main__":

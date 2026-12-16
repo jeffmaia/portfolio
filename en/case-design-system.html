@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-acento="verde">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js");try{if(performance.getEntriesByType("navigation")[0].type==="back_forward")document.documentElement.classList.add("volta")}catch(e){}</script>
+<title>A design system that people and AI use the same way · Jeff Maia</title>
+<meta name="description" content="At Omnichat, I led the design system's migration from Figma to code, with Claude working alongside the team. With 37 components documented for AI, screens bounced back from design review dropped on average from 10 to 2, and documenting a component went from two days to five minutes.">
+<script src="../assets/analytics.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='14' fill='%23edfe5e' stroke='%23000' stroke-width='6'/%3E%3Ctext x='50' y='74' font-family='Impact, Anton, sans-serif' font-size='62' text-anchor='middle' fill='%23000'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/ds/tokens.css">
+<link rel="stylesheet" href="../assets/ds/componentes.css">
+
+</head>
+<body>
+<div class="carga" aria-hidden="true">
+  <div class="carga__quadro">
+    <svg class="carga__tela" viewBox="0 0 240 300" fill="none">
+      <g class="carga__esboco" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 10C70 6 160 12 232 8c4 82-2 202 2 284-74 4-164-2-228 2 4-84-2-204 2-284Z"/>
+        <path d="M24 40c66-3 126 3 192-1 2 31-2 61 1 89-67 3-127-2-194 2 3-30-1-60 1-90Z"/>
+        <path d="M26 42l188 84M214 41L25 128"/>
+        <path d="M24 152c56-3 106 3 156-2M24 168c46-3 86 2 116-2"/>
+        <path d="M24 192c36-3 66 2 88-1 2 29-2 54 1 77-33 3-63-2-91 2 3-26-1-54 2-78Z"/>
+        <path d="M128 192c32-3 62 2 88-1 2 29-2 54 1 77-27 3-57-2-90 2 3-26-1-54 1-78Z"/>
+      </g>
+      <g class="carga__camada carga__camada--grade" stroke="#000" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round">
+        <path d="M20 22v262M85 22v262M155 22v262M220 22v262M12 140h216"/>
+      </g>
+      <g class="carga__camada carga__camada--componentes" stroke="#000" stroke-width="2">
+        <rect x="2" y="2" width="236" height="296" rx="12"/>
+        <rect x="20" y="36" width="200" height="96" rx="8"/>
+        <rect x="36" y="104" width="64" height="18" rx="9"/>
+        <rect x="20" y="186" width="94" height="86" rx="8"/>
+        <rect x="126" y="186" width="94" height="86" rx="8"/>
+      </g>
+      <g class="carga__camada carga__camada--textos" fill="#000">
+        <rect x="36" y="50" width="122" height="10" rx="3"/>
+        <rect x="36" y="66" width="84" height="10" rx="3"/>
+        <rect x="36" y="84" width="104" height="5" rx="2.5"/>
+        <rect x="48" y="110" width="40" height="5" rx="2.5"/>
+        <rect x="20" y="148" width="148" height="6" rx="3"/>
+        <rect x="20" y="162" width="102" height="6" rx="3"/>
+        <rect x="32" y="204" width="56" height="6" rx="3"/>
+        <rect x="32" y="216" width="44" height="5" rx="2.5"/>
+        <rect x="138" y="204" width="56" height="6" rx="3"/>
+        <rect x="138" y="216" width="66" height="5" rx="2.5"/>
+      </g>
+      <g class="carga__camada carga__camada--cores">
+        <rect class="carga__cor" x="20" y="36" width="200" height="96" rx="8"/>
+        <rect x="36" y="104" width="64" height="18" rx="9" fill="#edfe5e"/>
+        <rect x="126" y="186" width="94" height="86" rx="8" fill="#dee5dd"/>
+      </g>
+    </svg>
+    <div class="carga__barra"><i></i></div>
+  </div>
+</div>
+
+<a class="pular" href="#conteudo">Skip to&nbsp;the&nbsp;case</a>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="marca" href="index.html" aria-label="Jeff Maia, Product Design Manager">
+      <b>Jeff Maia</b><span>Product Design Manager</span>
+    </a>
+    <div class="header__acoes">
+      <nav class="idioma" aria-label="Language"><ul class="idioma__lista" role="list"><li><a class="idioma__item" href="../case-design-system.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">PT</span><span class="sr">Português</span></a></li><li><span class="idioma__item" aria-current="true" lang="en"><span aria-hidden="true">EN</span><span class="sr">English</span></span></li></ul></nav>
+      <button class="menu-botao" type="button" data-sheet-botao aria-expanded="false" aria-controls="menu">
+      <span class="menu-botao__icone" aria-hidden="true"><i></i><i></i></span>
+      <span class="menu-botao__rotulos"><span>Menu</span><span>Close</span></span>
+    </button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="menu">
+  <nav class="container sheet__inner" aria-label="Main">
+    <ul class="sheet__lista">
+      <li><a class="sheet__item" href="index.html"><span>Home</span></a></li>
+      <li><a class="sheet__item" href="case-processo.html"><span>Process with&nbsp;AI</span></a></li>
+      <li><a class="sheet__item" href="case-design-system.html" aria-current="page"><span>Design system</span></a></li>
+      <li><a class="sheet__item" href="case-omnichat.html"><span>Omnichat</span></a></li>
+      <li><a class="sheet__item" href="case-inpulse.html"><span>Inpulse</span></a></li>
+      <li><a class="sheet__item" href="case-mapa-experiencia.html"><span>Experience map</span></a></li>
+    </ul>
+    <div class="sheet__contato sheet__projetos">
+      <p class="t-rotulo">Individual Contributor</p>
+      <ul class="sheet__secundaria">
+          <li><a class="link" data-variant="externo" href="https://jeffmaia.github.io/dieta/linha-do-tempo/en/" target="_blank" rel="noopener">Diet <i aria-hidden="true">↗</i></a></li>
+          <li><a class="link" data-variant="externo" href="https://calistenia-blush.vercel.app/historia/en/" target="_blank" rel="noopener">Calisthenics <i aria-hidden="true">↗</i></a></li>
+          <li><span class="breve">Finance<span class="breve__selo">coming soon</span></span></li>
+      </ul>
+    </div>
+    <div class="sheet__contato">
+      <p class="t-rotulo">Contact</p>
+      <ul class="sheet__secundaria">
+        <li><a class="link" data-variant="externo" href="https://www.linkedin.com/in/maiajeff/" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a></li>
+        <li><a class="link" data-variant="externo" href="https://wa.me/5511977346175" target="_blank" rel="noopener">WhatsApp <i aria-hidden="true">↗</i></a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<main id="conteudo" class="container caso">
+  <nav class="sumario" data-sumario aria-label="In this case">
+    <p class="t-rotulo sumario__titulo">In&nbsp;this case</p>
+    <ol class="sumario__lista" id="sumario-lista"><li><a class="sumario__item" href="#contexto"><img class="icone" src="../assets/ds/icones/lupa-verde.svg" alt="" width="32" height="32"><span class="sumario__num">01</span><span class="sumario__nome">Context</span></a></li><li><a class="sumario__item" href="#problema"><img class="icone" src="../assets/ds/icones/alerta-verde.svg" alt="" width="32" height="32"><span class="sumario__num">02</span><span class="sumario__nome">The&nbsp;problem</span></a></li><li><a class="sumario__item" href="#como-funciona"><img class="icone" src="../assets/ds/icones/camadas-verde.svg" alt="" width="32" height="32"><span class="sumario__num">03</span><span class="sumario__nome">How it&nbsp;works</span></a></li><li><a class="sumario__item" href="#governanca"><img class="icone" src="../assets/ds/icones/verifica-verde.svg" alt="" width="32" height="32"><span class="sumario__num">04</span><span class="sumario__nome">Governance</span></a></li><li><a class="sumario__item" href="#adocao"><img class="icone" src="../assets/ds/icones/pessoa-verde.svg" alt="" width="32" height="32"><span class="sumario__num">05</span><span class="sumario__nome">Adoption</span></a></li><li><a class="sumario__item" href="#o-que-deu-errado"><img class="icone" src="../assets/ds/icones/xis-verde.svg" alt="" width="32" height="32"><span class="sumario__num">06</span><span class="sumario__nome">What went wrong</span></a></li><li><a class="sumario__item" href="#resultado"><img class="icone" src="../assets/ds/icones/grafico-verde.svg" alt="" width="32" height="32"><span class="sumario__num">07</span><span class="sumario__nome">Result</span></a></li></ol>
+    <button class="sumario__botao" type="button" aria-expanded="false" aria-controls="sumario-lista" hidden><span class="sr">Sections of&nbsp;this case</span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span></button>
+    <span class="sumario__aviso" aria-hidden="true"></span>
+  </nav>
+
+  <div>
+    <header class="topo">
+      <div class="topo__texto"><ul class="badges" role="list"><li><span class="badge">Omnichat</span></li><li><span class="badge">Design system</span></li><li><span class="badge" data-variant="acento">Documentation for&nbsp;AI</span></li></ul><h1 class="t-display">A&nbsp;design system that people and&nbsp;AI use the&nbsp;same way</h1><p class="t-sub">The&nbsp;system was large and&nbsp;well structured. The&nbsp;problem was three versions of&nbsp;it&nbsp;in&nbsp;production and&nbsp;documentation that only served whoever opened Figma.</p></div>
+      <div class="card topo__ficha" data-variant="muted"><p class="t-rotulo card__titulo">Project at&nbsp;a&nbsp;glance</p><dl class="ficha"><div><dt>Duration</dt><dd>1 month, from&nbsp;the&nbsp;migration plan to&nbsp;the&nbsp;first version in&nbsp;code</dd></div><div><dt>Jeff</dt><dd>I planned the&nbsp;migration and&nbsp;negotiated with&nbsp;product, engineering and&nbsp;the&nbsp;development leads</dd></div><div><dt>Team</dt><dd>The&nbsp;designers, alongside me in&nbsp;restructuring the&nbsp;system and&nbsp;in&nbsp;the&nbsp;Claude skills</dd></div></dl></div>
+      <div class="card topo__salto" data-variant="acento"><div class="stat " data-variant="salto">
+  <span class="stat__antes"><span class="sr">From </span>2 days</span>
+  <span class="stat__valor"><span class="sr">to </span>5 minutes</span>
+  <p class="stat__frase">The&nbsp;time to&nbsp;document a&nbsp;component after approval, with&nbsp;the&nbsp;documentation skill writing the&nbsp;file the&nbsp;AI reads and&nbsp;asking what's missing before closing.</p>
+</div><img class="ilustracao" src="../assets/ds/ilustracoes/design-system-salto.svg" alt="" width="640" height="640" ></div>
+    </header>
+
+    <section class="section" id="contexto" aria-labelledby="contexto-rotulo">
+      <p class="section__rotulo t-rotulo" id="contexto-rotulo" data-revelar>01 · Context</p>
+      <p class="t-lead prosa" data-revelar>Omnichat had a&nbsp;large, well structured design system, but&nbsp;the&nbsp;product ran three versions of&nbsp;it&nbsp;at&nbsp;the&nbsp;same time. Only the&nbsp;newest had documentation, and&nbsp;almost everything about usage, anatomy and&nbsp;style lived in&nbsp;Figma.</p>
+      <div class="prosa" data-revelar><p>An&nbsp;update to&nbsp;the&nbsp;system didn't reach older screens, and&nbsp;things started going to&nbsp;production without passing through design.</p></div>
+    </section>
+
+    <section class="section" id="problema" aria-labelledby="problema-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>02 · The&nbsp;problem</p>
+      <h2 class="t-titulo" id="problema-titulo" data-revelar>The&nbsp;documentation didn't work for&nbsp;AI</h2>
+      <div class="prosa" data-revelar><p>When we&nbsp;started asking Claude for&nbsp;screens, the&nbsp;problem grew. Much of&nbsp;what existed in&nbsp;Figma didn't exist in&nbsp;the&nbsp;GitHub library, and&nbsp;the&nbsp;AI didn't know which component to&nbsp;use in&nbsp;each flow.</p></div>
+      <figure class="figure" data-variant="moldura" data-revelar>
+  <div class="figure__quadro"><img src="../assets/casos/design-system/botao-casos-de-uso.jpg" alt="The Button use cases, documented in Figma. On the left, the support conversation on desktop, with a summary of the latest messages and the tertiary buttons marked in red. On the right, the same conversation on mobile, with a customer's message asking for a red sneaker." width="1240" height="906" loading="lazy" decoding="async"></div>
+  <figcaption class="figure__legenda">The&nbsp;Button use cases, documented in&nbsp;Figma. Rich documentation for&nbsp;anyone who opened the&nbsp;file, and&nbsp;out of&nbsp;reach for&nbsp;AI</figcaption>
+</figure>
+      <div class="prosa" data-revelar><p>The&nbsp;system had been built for&nbsp;designers to&nbsp;consult. To&nbsp;also serve AI, it&nbsp;had to&nbsp;change its&nbsp;home, its&nbsp;owner and&nbsp;its&nbsp;format.</p></div>
+      <table class="compare" data-variant="confronto" role="table" data-revelar>
+  <caption class="sr">The&nbsp;design system before and&nbsp;after, across five dimensions</caption>
+  <thead>
+    <tr role="row">
+      <th role="columnheader" scope="col"><span class="t-rotulo">Dimension</span></th>
+      <th role="columnheader" scope="col"><span class="badge">Before</span></th>
+      <th role="columnheader" scope="col"><span class="badge">After</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr role="row">
+      <th role="rowheader" scope="row">Where it&nbsp;lives</th>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">Before</span>In&nbsp;Figma, with&nbsp;the&nbsp;GitHub library behind it</td>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">After</span>In&nbsp;code, in&nbsp;the&nbsp;design system repository</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Who owns it</th>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">Before</span>Front end engineering</td>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">After</span>Design</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">How it's born</th>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">Before</span>Designed in&nbsp;Figma and&nbsp;then coded</td>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">After</span>Described and&nbsp;created directly in&nbsp;code</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Documentation</th>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">Before</span>Only in&nbsp;the&nbsp;newest version, written for&nbsp;designers</td>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">After</span>One MD per&nbsp;component, written for&nbsp;AI</td>
+    </tr>
+    <tr role="row">
+      <th role="rowheader" scope="row">Older screens</th>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">Before</span>Didn't receive system updates</td>
+      <td role="cell"><span class="t-rotulo compare__marca" aria-hidden="true">After</span>Gradually migrating to&nbsp;the&nbsp;new system</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="como-funciona-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>03 · How it&nbsp;works</p>
+      <h2 class="t-titulo" id="como-funciona-titulo" data-revelar>Components started being born in&nbsp;code</h2>
+      <div class="prosa" data-revelar><p>I proposed that design take over the&nbsp;design system repository, which until then belonged to&nbsp;front end engineering. Components started being born directly in&nbsp;code, created with&nbsp;Claude from&nbsp;a&nbsp;description and&nbsp;following atomic design.</p><p>We&nbsp;didn't migrate the&nbsp;three versions at&nbsp;once. Every new screen started being born in&nbsp;the&nbsp;new system, and&nbsp;older ones migrate as&nbsp;they're rebuilt. The&nbsp;legacy stopped growing without the&nbsp;product having to&nbsp;stop.</p><p>A&nbsp;title and&nbsp;subtitle set becomes a&nbsp;component and&nbsp;fits inside any other, adapting to&nbsp;what the&nbsp;parent component needs. In&nbsp;the&nbsp;Modal, it&nbsp;appears twice. And&nbsp;each component got an&nbsp;MD file written for&nbsp;AI, with&nbsp;when to&nbsp;use it, behavior and&nbsp;responsiveness by&nbsp;device.</p></div>
+      <figure class="arquivo" data-revelar>
+  <div class="arquivo__corpo"><div class="arquivo__componente"><img src="../assets/casos/design-system/modal-claro-escuro.png" alt="The design system's Modal in light and dark themes, with the primary title in the top band, the secondary title, the text and two buttons, a secondary one and a primary one in yellow." width="1198" height="451" loading="lazy" decoding="async"></div><div class="arquivo__doc"><p class="arquivo__barra"><span class="arquivo__nome">modal.md</span><span class="badge">Reconstruction</span></p><pre class="arquivo__texto"><b># Modal</b>
+
+An&nbsp;overlay that interrupts the&nbsp;main flow to&nbsp;show information or&nbsp;ask for&nbsp;an&nbsp;important action, such as&nbsp;a&nbsp;confirmation or&nbsp;a&nbsp;short form.
+
+<b data-revelar>## When to&nbsp;use</b>
+- The&nbsp;person needs to&nbsp;decide or&nbsp;fill something in&nbsp;before moving on.
+- The&nbsp;extra content is&nbsp;short and&nbsp;doesn't require scrolling the&nbsp;page behind.
+
+<b data-revelar>## Don't use when</b>
+- The&nbsp;action is&nbsp;destructive and&nbsp;only asks yes or&nbsp;no. Use Confirmation Dialog.
+- It's a&nbsp;notice that interrupts nothing. Use Toast.
+
+<b data-revelar>## Anatomy</b>
+1. Primary title, in&nbsp;the&nbsp;top band, with&nbsp;the&nbsp;close button.
+2. Secondary title and&nbsp;text, the&nbsp;Title and&nbsp;subtitle component.
+3. Actions, a&nbsp;secondary button and&nbsp;a&nbsp;primary one, in&nbsp;that order.
+4. Backdrop at&nbsp;70% transparency, always.
+
+<b data-revelar>## Behavior</b>
+- Height follows the&nbsp;content. Width goes up to&nbsp;680px.
+- The&nbsp;close button is&nbsp;always the&nbsp;Tertiary in&nbsp;color‑fixed‑white.
+- Esc and&nbsp;clicking the&nbsp;backdrop close it, and&nbsp;focus returns to&nbsp;whoever opened it.
+- Colors come from&nbsp;the&nbsp;component and&nbsp;don't change.
+
+<b data-revelar>## Responsiveness</b>
+- Mobile. Screen width with&nbsp;16px margin, stacked actions.
+- Tablet. Centered, at&nbsp;content width.
+- Desktop. Centered, up to&nbsp;680px.</pre></div></div>
+  <figcaption class="figure__legenda">The&nbsp;Modal, exported from&nbsp;Figma, and&nbsp;its&nbsp;MD reconstructed in&nbsp;the&nbsp;format the&nbsp;team used. The&nbsp;original file stayed in&nbsp;Omnichat's repository</figcaption>
+</figure>
+      <div class="prosa" data-revelar><p>The&nbsp;MD comes out of&nbsp;a&nbsp;documentation skill, after the&nbsp;component is&nbsp;approved, and&nbsp;the&nbsp;path is&nbsp;always the&nbsp;same.</p></div>
+      <ol class="steps" data-layout="estagios" data-revelar><li class="step"><img class="icone step__icone" src="../assets/ds/icones/lapis-verde.svg" alt="" width="64" height="64"><span class="t-rotulo">Input</span><h3 class="step__titulo">Component description</h3><p>The&nbsp;designer describes what the&nbsp;component does, instead of&nbsp;drawing it&nbsp;in&nbsp;Figma.</p></li><li class="step"><img class="icone step__icone" src="../assets/ds/icones/robo-verde.svg" alt="" width="64" height="64"><span class="t-rotulo">Layer</span><h3 class="step__titulo">Claude and&nbsp;the&nbsp;documentation skill</h3><p>Claude creates the&nbsp;component in&nbsp;code, and&nbsp;the&nbsp;skill writes the&nbsp;MD and&nbsp;asks what's missing before closing.</p></li><li class="step"><img class="icone step__icone" src="../assets/ds/icones/janela-verde.svg" alt="" width="64" height="64"><span class="t-rotulo">Output</span><h3 class="step__titulo">The&nbsp;component's MD</h3><ul class="step__lista"><li>When to&nbsp;use</li><li>Behavior</li><li>Responsiveness on&nbsp;mobile, tablet and&nbsp;desktop</li></ul></li></ol>
+    </section>
+
+    <section class="section" id="governanca" aria-labelledby="governanca-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>04 · Governance</p>
+      <h2 class="t-titulo" id="governanca-titulo" data-revelar>Any area proposes and&nbsp;design approves</h2>
+      <div class="prosa" data-revelar><p>Developers, QAs and&nbsp;PMs can propose components. No&nbsp;proposal reaches the&nbsp;base without going through design, and&nbsp;the&nbsp;path there is&nbsp;the&nbsp;same for&nbsp;all of&nbsp;them.</p></div>
+      <ol class="steps" data-layout="funil" data-revelar><li class="step" style="--i: 0"><img class="icone step__icone" src="../assets/ds/icones/lampada-verde.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">01</span><h3 class="step__titulo">Proposal</h3><p>A&nbsp;new component, proposed by&nbsp;whoever is&nbsp;building the&nbsp;screen.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> Dev, QA or&nbsp;PM</p></li><li class="step" style="--i: 1"><img class="icone step__icone" src="../assets/ds/icones/rota-verde.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">02</span><h3 class="step__titulo">Approval branch</h3><p>The&nbsp;proposal lands on&nbsp;a&nbsp;branch just for&nbsp;new components, outside the&nbsp;repository root.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> The&nbsp;repository</p></li><li class="step" style="--i: 2"><img class="icone step__icone" src="../assets/ds/icones/megafone-verde.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">03</span><h3 class="step__titulo">Automatic notice</h3><p>Design is&nbsp;automatically notified of&nbsp;every proposal that comes in.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> Automation</p></li><li class="step" style="--i: 3"><img class="icone step__icone" src="../assets/ds/icones/dialogo-verde.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">04</span><h3 class="step__titulo">Approve or&nbsp;negotiate</h3><p>Of&nbsp;the&nbsp;10 proposals that came in, 4 became an&nbsp;evolution of&nbsp;an&nbsp;existing component, instead of&nbsp;another one with&nbsp;the&nbsp;same function.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> Design</p></li><li class="step" style="--i: 4"><img class="icone step__icone" src="../assets/ds/icones/check-verde.svg" alt="" width="64" height="64"><span class="step__num" aria-hidden="true">05</span><h3 class="step__titulo">Repository root</h3><p>The&nbsp;other 6 came in&nbsp;as&nbsp;new components, and&nbsp;only then get the&nbsp;MD for&nbsp;AI.</p><p class="step__efeito"><span class="t-rotulo">Who leads</span> Design</p></li></ol>
+      <div class="prosa" data-revelar><p>When the&nbsp;question was the&nbsp;name, the&nbsp;decision went to&nbsp;a&nbsp;vote. For&nbsp;the&nbsp;Sidebar, four names were on&nbsp;the&nbsp;table, and&nbsp;each person on&nbsp;the&nbsp;team marked their choice with&nbsp;their dot and&nbsp;a&nbsp;justification. SideBar got four of&nbsp;the&nbsp;five votes.</p></div>
+      <figure class="figure" data-variant="moldura" data-revelar>
+  <div class="figure__quadro"><img src="../assets/casos/design-system/votacao-sidebar.jpg" alt="The Sidebar name vote in Figma. Four options, Drawer, SideNav, SideBar and SlideOut, each in a row, with a box per team member for the vote and the justification. SideBar has four votes and SlideOut has one." width="1545" height="470" loading="lazy" decoding="async"></div>
+  <figcaption class="figure__legenda">The&nbsp;Sidebar name vote, in&nbsp;the&nbsp;Figma components file</figcaption>
+</figure>
+    </section>
+
+    <section class="section" id="adocao" aria-labelledby="adocao-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>05 · Adoption</p>
+      <h2 class="t-titulo" id="adocao-titulo" data-revelar>The&nbsp;system left the&nbsp;design team</h2>
+      <div class="prosa" data-revelar><p>We&nbsp;made the&nbsp;design system available inside Claude to&nbsp;anyone in&nbsp;the&nbsp;company. People from&nbsp;CS, PMM and&nbsp;sales started prototyping to&nbsp;talk with&nbsp;customers, and&nbsp;engineering, PMs, QAs and&nbsp;designers started consuming the&nbsp;same base.</p></div>
+      <div class="callout" data-revelar>
+  <p class="callout__frase">They started using our&nbsp;system instead of&nbsp;improvising their own.</p>
+  <p class="callout__legenda">Almost every area was already using Claude on&nbsp;its&nbsp;own before it&nbsp;was formalized.</p>
+</div>
+    </section>
+
+    <section class="section" id="o-que-deu-errado" aria-labelledby="o-que-deu-errado-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>06 · What went wrong</p>
+      <h2 class="t-titulo" id="o-que-deu-errado-titulo" data-revelar>Attachment to&nbsp;the&nbsp;old way weighed more than the&nbsp;tool</h2>
+      <div class="prosa" data-revelar><p>The&nbsp;biggest resistance came from&nbsp;people. Designers started describing instead of&nbsp;drawing, and&nbsp;some drew in&nbsp;Figma before asking and&nbsp;got frustrated when the&nbsp;result came out different.</p><p>Front end asked what they would do without the&nbsp;library. I said I didn't know either, but&nbsp;that part of&nbsp;both teams' work was going to&nbsp;merge.</p></div>
+      <div class="callout" data-variant="atrito" data-revelar>
+  <img class="icone" src="../assets/ds/icones/alerta-verde.svg" alt="" width="48" height="48">
+  <h3>I started out thinking the&nbsp;migration would go through Figma</h3>
+  <div class="prosa"><p>We&nbsp;asked Claude to&nbsp;draw in&nbsp;Figma and&nbsp;then to&nbsp;read Figma and&nbsp;write the&nbsp;code. One day we&nbsp;stopped and&nbsp;admitted it&nbsp;was double work, out of&nbsp;attachment to&nbsp;the&nbsp;old way.</p></div>
+</div>
+      <div class="prosa" data-revelar><p>If I did it&nbsp;again, I'd mature the&nbsp;first version among the&nbsp;designers only before taking it&nbsp;to&nbsp;other areas. I sold the&nbsp;project before it&nbsp;existed, without numbers, and&nbsp;that made adoption slower than it&nbsp;needed to&nbsp;be.</p></div>
+    </section>
+
+    <section class="section" id="resultado" aria-labelledby="resultado-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>07 · Result</p>
+      <h2 class="t-titulo" id="resultado-titulo" data-revelar>A&nbsp;base that people and&nbsp;AI read the&nbsp;same way</h2>
+      <div class="prosa" data-revelar><p>With&nbsp;each component's MD, the&nbsp;AI learned which one to&nbsp;use in&nbsp;each flow. Screens Claude generated that bounced back from&nbsp;design review dropped on&nbsp;average from&nbsp;10 to&nbsp;2.</p><p>The&nbsp;design system stopped being a&nbsp;library only designers consulted and&nbsp;became the&nbsp;base any area of&nbsp;the&nbsp;company uses to&nbsp;prototype. Every new screen is&nbsp;born in&nbsp;it, and&nbsp;the&nbsp;legacy only shrinks.</p></div>
+      <figure class="chart" data-variant="barras" data-revelar>
+  <figcaption class="t-rotulo">Screens bounced back from&nbsp;design review, on&nbsp;average</figcaption>
+  <div class="chart__grupos"><div class="chart__grupo" data-sentido="queda" style="--antes: 100; --depois: 20"><dl class="chart__marcos"><div class="chart__marco" data-ponto="antes"><dt class="t-rotulo">Before the&nbsp;MDs</dt><dd class="chart__valor">10</dd></div><div class="chart__marco" data-ponto="depois"><dt class="t-rotulo">With&nbsp;the&nbsp;MDs</dt><dd class="chart__valor">2</dd></div></dl><div class="chart__barra" aria-hidden="true"><div class="chart__trilho"><span class="chart__antes"></span><span class="chart__preenche"></span></div></div></div></div>
+  <p class="chart__chave" aria-hidden="true"><span><span class="chart__amostra" data-tom="muted"></span>Before the&nbsp;MDs</span><span><span class="chart__amostra" data-tom="cheio"></span>With&nbsp;the&nbsp;MDs</span></p>
+</figure>
+      <div class="cards" data-layout="mosaico" data-revelar><div class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/olho-verde.svg" alt="" width="48" height="48"><div class="stat"><span class="stat__valor">37</span><p class="stat__frase">components with&nbsp;documentation written for&nbsp;AI, from&nbsp;mobile to&nbsp;desktop</p></div></div><div class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/celular-verde.svg" alt="" width="48" height="48"><div class="stat"><span class="stat__valor">15</span><p class="stat__frase">people from&nbsp;CS, PMM and&nbsp;sales prototyping with&nbsp;the&nbsp;system to&nbsp;talk with&nbsp;customers</p></div></div></div>
+      <div class="callout superficie-tinta" data-revelar>
+  <span class="badge" data-variant="acento">What I take from&nbsp;this</span>
+  <p class="callout__frase">The&nbsp;people executing don't do it&nbsp;like you would, and&nbsp;it&nbsp;works.</p>
+  <p class="prosa">It's the&nbsp;same lesson from&nbsp;when I became a&nbsp;manager. It&nbsp;came back when the&nbsp;designers started describing instead of&nbsp;drawing, and&nbsp;the&nbsp;result came out different from&nbsp;what they imagined and&nbsp;worked just as&nbsp;well.</p>
+</div>
+      <div class="fechamento" data-revelar>
+  <p class="prosa">Need your team's design system to&nbsp;serve both people and&nbsp;AI? <a class="link" href="https://wa.me/5511977346175" target="_blank" rel="noopener">Message me on&nbsp;WhatsApp</a> or&nbsp;see the&nbsp;next case.</p>
+  <a class="button" href="case-omnichat.html">Next case, Omnichat <span aria-hidden="true">→</span></a>
+</div>
+    </section>
+  </div>
+</main>
+<footer class="footer superficie-tinta">
+  <div class="container">
+    <div class="footer__grade">
+      <div class="footer__chamada">
+        <h2 class="t-titulo">Want to&nbsp;talk about a&nbsp;similar problem?</h2>
+        <a class="button" href="https://wa.me/5511977346175" target="_blank" rel="noopener">WhatsApp +55 11 97734-6175 <span aria-hidden="true">↗</span></a>
+        <a class="link" data-variant="externo" href="https://www.linkedin.com/in/maiajeff/" target="_blank" rel="noopener">linkedin.com/in/maiajeff <i aria-hidden="true">↗</i></a>
+      </div>
+      <nav class="footer__col" aria-label="Pages">
+        <p class="t-rotulo">Pages</p>
+        <ul>
+          <li><a class="link" href="index.html">Home</a></li>
+          <li><a class="link" href="case-processo.html">Process with&nbsp;AI</a></li>
+          <li><a class="link" href="case-design-system.html" aria-current="page">Design system</a></li>
+          <li><a class="link" href="case-omnichat.html">Omnichat</a></li>
+          <li><a class="link" href="case-inpulse.html">Inpulse</a></li>
+          <li><a class="link" href="case-mapa-experiencia.html">Experience map</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Individual Contributor">
+        <p class="t-rotulo">Individual Contributor</p>
+        <ul>
+          <li><a class="link" data-variant="externo" href="https://jeffmaia.github.io/dieta/linha-do-tempo/en/" target="_blank" rel="noopener">Diet <i aria-hidden="true">↗</i></a></li>
+          <li><a class="link" data-variant="externo" href="https://calistenia-blush.vercel.app/historia/en/" target="_blank" rel="noopener">Calisthenics <i aria-hidden="true">↗</i></a></li>
+          <li><span class="breve">Finance<span class="breve__selo">coming soon</span></span></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__meta">
+      <span class="t-rotulo">Jeff Maia · São Paulo, Brazil</span>
+      <a class="link" data-variant="topo" href="#top">Back to&nbsp;top <i aria-hidden="true">↑</i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/ds/componentes.js"></script>
+</body>
+</html>
