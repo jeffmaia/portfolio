@@ -157,16 +157,21 @@ FECHO = 'Precisa que o design system do seu time sirva para pessoas e para a IA?
 PROXIMO = ("case-omnichat.html", "Omnichat")
 
 
+def _img(pre, html):
+    # As imagens moram em assets/, um nível acima na versão em inglês.
+    return html.replace('src="', f'src="{pre}', 1)
+
+
 def corpo(pre):
     s = SECOES
     return "\n\n    ".join([
         p.secao(s, 1, f'<p class="t-lead prosa">{CONTEXTO}</p>', p.prosa(APOIO)),
-        p.secao(s, 2, p.prosa(PROBLEMA), p.moldura(*CASOS_DE_USO), p.prosa(PROBLEMA_2),
+        p.secao(s, 2, p.prosa(PROBLEMA), p.moldura(_img(pre, CASOS_DE_USO[0]), *CASOS_DE_USO[1:]), p.prosa(PROBLEMA_2),
                 p.confronto(DIMENSOES, "O design system antes e depois, em cinco dimensões"), titulo=PROBLEMA_TITULO),
-        p.secao(s, 3, p.prosa(*COMO), p.arquivo("modal.md", MODAL_MD, "Reconstituição", MODAL, MODAL_LEGENDA),
+        p.secao(s, 3, p.prosa(*COMO), p.arquivo("modal.md", MODAL_MD, "Reconstituição", _img(pre, MODAL), MODAL_LEGENDA),
                 p.prosa(COMO_MD), p.estagios(pre, ESTAGIOS, cor=ACENTO), titulo=COMO_TITULO),
         p.secao(s, 4, p.prosa(GOVERNANCA), p.funil(pre, FASES, ICONES_FASES, cor=ACENTO), p.prosa(VOTACAO_TEXTO),
-                p.moldura(*VOTACAO), titulo=GOVERNANCA_TITULO),
+                p.moldura(_img(pre, VOTACAO[0]), *VOTACAO[1:]), titulo=GOVERNANCA_TITULO),
         p.secao(s, 5, p.prosa(ADOCAO), p.frase(*VIRADA), titulo=ADOCAO_TITULO),
         p.secao(s, 6, p.prosa(*ERRADO), p.atrito(pre, *FIGMA, cor=ACENTO), p.prosa(DE_NOVO), titulo=ERRADO_TITULO),
         p.secao(s, 7, p.prosa(*RESULTADO), p.barras(*REVISAO), p.dados(pre, DADOS, "meio", ACENTO),

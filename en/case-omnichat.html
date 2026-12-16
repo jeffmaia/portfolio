@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-acento="azul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js");try{if(performance.getEntriesByType("navigation")[0].type==="back_forward")document.documentElement.classList.add("volta")}catch(e){}</script>
+<title>Verifying intent in conversational agents · Jeff Maia</title>
+<meta name="description" content="The biggest conversion loss was not in the interface. It was in the layer where the lead's intent enters the system. Qualified lead conversion went from 24% to 32% on the redesigned sources, measured in production over 8 weeks.">
+<script src="../assets/analytics.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='14' fill='%23edfe5e' stroke='%23000' stroke-width='6'/%3E%3Ctext x='50' y='74' font-family='Impact, Anton, sans-serif' font-size='62' text-anchor='middle' fill='%23000'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/ds/tokens.css">
+<link rel="stylesheet" href="../assets/ds/componentes.css">
+
+</head>
+<body>
+<div class="carga" aria-hidden="true">
+  <div class="carga__quadro">
+    <svg class="carga__tela" viewBox="0 0 240 300" fill="none">
+      <g class="carga__esboco" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 10C70 6 160 12 232 8c4 82-2 202 2 284-74 4-164-2-228 2 4-84-2-204 2-284Z"/>
+        <path d="M24 40c66-3 126 3 192-1 2 31-2 61 1 89-67 3-127-2-194 2 3-30-1-60 1-90Z"/>
+        <path d="M26 42l188 84M214 41L25 128"/>
+        <path d="M24 152c56-3 106 3 156-2M24 168c46-3 86 2 116-2"/>
+        <path d="M24 192c36-3 66 2 88-1 2 29-2 54 1 77-33 3-63-2-91 2 3-26-1-54 2-78Z"/>
+        <path d="M128 192c32-3 62 2 88-1 2 29-2 54 1 77-27 3-57-2-90 2 3-26-1-54 1-78Z"/>
+      </g>
+      <g class="carga__camada carga__camada--grade" stroke="#000" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round">
+        <path d="M20 22v262M85 22v262M155 22v262M220 22v262M12 140h216"/>
+      </g>
+      <g class="carga__camada carga__camada--componentes" stroke="#000" stroke-width="2">
+        <rect x="2" y="2" width="236" height="296" rx="12"/>
+        <rect x="20" y="36" width="200" height="96" rx="8"/>
+        <rect x="36" y="104" width="64" height="18" rx="9"/>
+        <rect x="20" y="186" width="94" height="86" rx="8"/>
+        <rect x="126" y="186" width="94" height="86" rx="8"/>
+      </g>
+      <g class="carga__camada carga__camada--textos" fill="#000">
+        <rect x="36" y="50" width="122" height="10" rx="3"/>
+        <rect x="36" y="66" width="84" height="10" rx="3"/>
+        <rect x="36" y="84" width="104" height="5" rx="2.5"/>
+        <rect x="48" y="110" width="40" height="5" rx="2.5"/>
+        <rect x="20" y="148" width="148" height="6" rx="3"/>
+        <rect x="20" y="162" width="102" height="6" rx="3"/>
+        <rect x="32" y="204" width="56" height="6" rx="3"/>
+        <rect x="32" y="216" width="44" height="5" rx="2.5"/>
+        <rect x="138" y="204" width="56" height="6" rx="3"/>
+        <rect x="138" y="216" width="66" height="5" rx="2.5"/>
+      </g>
+      <g class="carga__camada carga__camada--cores">
+        <rect class="carga__cor" x="20" y="36" width="200" height="96" rx="8"/>
+        <rect x="36" y="104" width="64" height="18" rx="9" fill="#edfe5e"/>
+        <rect x="126" y="186" width="94" height="86" rx="8" fill="#dee5dd"/>
+      </g>
+    </svg>
+    <div class="carga__barra"><i></i></div>
+  </div>
+</div>
+
+<a class="pular" href="#conteudo">Skip to&nbsp;the&nbsp;case</a>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="marca" href="index.html" aria-label="Jeff Maia, Product Design Manager">
+      <b>Jeff Maia</b><span>Product Design Manager</span>
+    </a>
+    <div class="header__acoes">
+      <nav class="idioma" aria-label="Language"><ul class="idioma__lista" role="list"><li><a class="idioma__item" href="../case-omnichat.html" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">PT</span><span class="sr">Português</span></a></li><li><span class="idioma__item" aria-current="true" lang="en"><span aria-hidden="true">EN</span><span class="sr">English</span></span></li></ul></nav>
+      <button class="menu-botao" type="button" data-sheet-botao aria-expanded="false" aria-controls="menu">
+      <span class="menu-botao__icone" aria-hidden="true"><i></i><i></i></span>
+      <span class="menu-botao__rotulos"><span>Menu</span><span>Close</span></span>
+    </button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="menu">
+  <nav class="container sheet__inner" aria-label="Main">
+    <ul class="sheet__lista">
+      <li><a class="sheet__item" href="index.html"><span>Home</span></a></li>
+      <li><a class="sheet__item" href="case-processo.html"><span>Process with&nbsp;AI</span></a></li>
+      <li><a class="sheet__item" href="case-design-system.html"><span>Design system</span></a></li>
+      <li><a class="sheet__item" href="case-omnichat.html" aria-current="page"><span>Omnichat</span></a></li>
+      <li><a class="sheet__item" href="case-inpulse.html"><span>Inpulse</span></a></li>
+      <li><a class="sheet__item" href="case-mapa-experiencia.html"><span>Experience map</span></a></li>
+    </ul>
+    <div class="sheet__contato sheet__projetos">
+      <p class="t-rotulo">Individual Contributor</p>
+      <ul class="sheet__secundaria">
+          <li><a class="link" data-variant="externo" href="https://jeffmaia.github.io/dieta/linha-do-tempo/" target="_blank" rel="noopener">Diet <i aria-hidden="true">↗</i></a></li>
+          <li><a class="link" data-variant="externo" href="https://calistenia-blush.vercel.app/historia/" target="_blank" rel="noopener">Calisthenics <i aria-hidden="true">↗</i></a></li>
+          <li><span class="breve">Finance<span class="breve__selo">coming soon</span></span></li>
+      </ul>
+    </div>
+    <div class="sheet__contato">
+      <p class="t-rotulo">Contact</p>
+      <ul class="sheet__secundaria">
+        <li><a class="link" data-variant="externo" href="https://www.linkedin.com/in/maiajeff/" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a></li>
+        <li><a class="link" data-variant="externo" href="https://wa.me/5511977346175" target="_blank" rel="noopener">WhatsApp <i aria-hidden="true">↗</i></a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<main id="conteudo" class="container caso">
+  <nav class="sumario" data-sumario aria-label="In this case">
+    <p class="t-rotulo sumario__titulo">In&nbsp;this case</p>
+    <ol class="sumario__lista" id="sumario-lista"><li><a class="sumario__item" href="#contexto"><img class="icone" src="../assets/ds/icones/robo-azul.svg" alt="" width="32" height="32"><span class="sumario__num">01</span><span class="sumario__nome">Context</span></a></li><li><a class="sumario__item" href="#problema"><img class="icone" src="../assets/ds/icones/fronteira-azul.svg" alt="" width="32" height="32"><span class="sumario__num">02</span><span class="sumario__nome">The&nbsp;problem</span></a></li><li><a class="sumario__item" href="#processo"><img class="icone" src="../assets/ds/icones/camadas-azul.svg" alt="" width="32" height="32"><span class="sumario__num">03</span><span class="sumario__nome">Process</span></a></li><li><a class="sumario__item" href="#antes-e-depois"><img class="icone" src="../assets/ds/icones/dialogo-azul.svg" alt="" width="32" height="32"><span class="sumario__num">04</span><span class="sumario__nome">Before and&nbsp;after</span></a></li><li><a class="sumario__item" href="#resultado"><img class="icone" src="../assets/ds/icones/grafico-azul.svg" alt="" width="32" height="32"><span class="sumario__num">05</span><span class="sumario__nome">Result</span></a></li></ol>
+    <button class="sumario__botao" type="button" aria-expanded="false" aria-controls="sumario-lista" hidden><span class="sr">Sections of&nbsp;this case</span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span><span class="sumario__seg" aria-hidden="true"></span></button>
+    <span class="sumario__aviso" aria-hidden="true"></span>
+  </nav>
+
+  <div>
+    <header class="topo">
+      <div class="topo__texto"><ul class="badges" role="list"><li><span class="badge">Omnichat</span></li><li><span class="badge">Agentic Experience</span></li><li><span class="badge" data-variant="acento">Conversational agents</span></li></ul><h1 class="t-display">Verifying intent in&nbsp;conversational agents</h1><p class="t-sub">The&nbsp;biggest conversion loss was not&nbsp;in&nbsp;the&nbsp;interface. It&nbsp;was in&nbsp;the&nbsp;layer where the&nbsp;lead's intent enters the&nbsp;system.</p></div>
+      <div class="card topo__ficha" data-variant="muted"><p class="t-rotulo card__titulo">Project at&nbsp;a&nbsp;glance</p><dl class="ficha"><div><dt>Duration</dt><dd>4 months, with&nbsp;8 weeks of&nbsp;measurement in&nbsp;production</dd></div><div><dt>Jeff</dt><dd>Product Design Manager, responsible for&nbsp;designing the&nbsp;decision layer and&nbsp;scoping the&nbsp;experiment</dd></div><div><dt>Team</dt><dd>2 AI engineers and&nbsp;1 data analyst</dd></div></dl></div>
+      <div class="card topo__salto" data-variant="acento"><div class="stat " data-variant="salto">
+  <span class="stat__antes"><span class="sr">From </span>24%</span>
+  <span class="stat__valor"><span class="sr">to </span>32%</span>
+  <p class="stat__frase">Qualified lead conversion on&nbsp;the&nbsp;redesigned sources, measured in&nbsp;production over 8 weeks across about 40k conversations, compared with&nbsp;the&nbsp;previous flow over the&nbsp;same period.</p>
+</div><img class="ilustracao" src="../assets/ds/ilustracoes/omnichat-salto.svg" alt="" width="640" height="640" ></div>
+    </header>
+
+    <section class="section" id="contexto" aria-labelledby="contexto-rotulo">
+      <p class="section__rotulo t-rotulo" id="contexto-rotulo" data-revelar>01 · Context</p>
+      <p class="t-lead prosa" data-revelar>Omnichat runs conversational sales agents that serve leads at&nbsp;scale, coming from&nbsp;different sources. Each source carries a&nbsp;different kind of&nbsp;intent, and&nbsp;the&nbsp;agent treated every lead the&nbsp;same way, as&nbsp;if every conversation started from&nbsp;scratch.</p>
+    </section>
+
+    <section class="section" id="problema" aria-labelledby="problema-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>02 · The&nbsp;problem</p>
+      <h2 class="t-titulo" id="problema-titulo" data-revelar>Nobody had designed the&nbsp;entry boundary</h2>
+      <div class="prosa" data-revelar><p>There was no&nbsp;clear view of&nbsp;the&nbsp;conversational journey. The&nbsp;team saw the&nbsp;final outcome, lead converted or&nbsp;lead lost, but&nbsp;couldn't see the&nbsp;path between the&nbsp;incoming message and&nbsp;the&nbsp;agent's decision.</p><p>The&nbsp;failure wasn't the&nbsp;model's capability, it&nbsp;was design. The&nbsp;boundary where the&nbsp;lead's intent enters the&nbsp;system was left to&nbsp;the&nbsp;chance of&nbsp;each source channel.</p></div>
+      <div class="cards" data-layout="mosaico" data-revelar><article class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/celular-azul.svg" alt="" width="48" height="48"><h3>Instagram</h3><p class="t-apoio">They arrived with&nbsp;an&nbsp;implicit goal, shaped by&nbsp;the&nbsp;ad they clicked. The&nbsp;agent had no&nbsp;access to&nbsp;that context and&nbsp;treated the&nbsp;first message as&nbsp;a&nbsp;generic question.</p></article><article class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/megafone-azul.svg" alt="" width="48" height="48"><h3>WhatsApp broadcasts</h3><p class="t-apoio">They arrived even more compressed, often replying to&nbsp;an&nbsp;automated trigger without ever having put their own intent into&nbsp;words.</p></article></div>
+    </section>
+
+    <section class="section" id="processo" aria-labelledby="processo-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>03 · Process</p>
+      <h2 class="t-titulo" id="processo-titulo" data-revelar>Five layers of&nbsp;a&nbsp;design artifact</h2>
+      <div class="cards" data-layout="mosaico" data-revelar><article class="card" data-tamanho="dois-tercos" data-variant="acento">
+  <img class="icone" src="../assets/ds/icones/lapis-azul.svg" alt="" width="48" height="48"><span class="t-rotulo">Layer 01</span><h3>Prompt architecture as&nbsp;a&nbsp;design surface</h3><p class="t-apoio">Stop treating the&nbsp;prompt as&nbsp;technical configuration. Every point where the&nbsp;agent decides something, whether to&nbsp;continue the&nbsp;conversation, ask for&nbsp;more context or&nbsp;hand off to&nbsp;a&nbsp;salesperson, became a&nbsp;decision point designed with&nbsp;intent, on&nbsp;the&nbsp;same level as&nbsp;a&nbsp;visual interface.</p>
+  <p class="card__efeito"><span class="t-rotulo">Effect</span> Turned the&nbsp;conversation into&nbsp;a&nbsp;design object, with&nbsp;failure points you can locate instead of&nbsp;an&nbsp;opaque outcome.</p>
+</article><article class="card" data-tamanho="terco">
+  <img class="icone" src="../assets/ds/icones/rota-azul.svg" alt="" width="48" height="48"><span class="t-rotulo">Layer 02</span><h3>A&nbsp;journey mapped by&nbsp;lead source</h3><p class="t-apoio">Instead of&nbsp;a&nbsp;single flow, the&nbsp;start of&nbsp;the&nbsp;conversation became a&nbsp;distinct boundary per&nbsp;channel. Instagram leads started getting an&nbsp;opening question that recovers the&nbsp;context of&nbsp;the&nbsp;ad. Leads from&nbsp;WhatsApp broadcasts got an&nbsp;extra intent verification step.</p>
+  <p class="card__efeito"><span class="t-rotulo">Effect</span> Recovered context that used to&nbsp;be lost in&nbsp;the&nbsp;first turn, precisely in&nbsp;the&nbsp;two sources with&nbsp;the&nbsp;highest loss.</p>
+</article><article class="card" data-tamanho="terco">
+  <img class="icone" src="../assets/ds/icones/verifica-azul.svg" alt="" width="48" height="48"><span class="t-rotulo">Layer 03</span><h3>The&nbsp;agent's decision limits, redesigned</h3><p class="t-apoio">The&nbsp;team's first idea was to&nbsp;have the&nbsp;agent always ask for&nbsp;confirmation before making an&nbsp;offer. We&nbsp;dropped it&nbsp;because it&nbsp;added a&nbsp;turn to&nbsp;every conversation and&nbsp;hurt conversion for&nbsp;people who already arrived with&nbsp;clear intent. We&nbsp;chose a&nbsp;limit conditioned on&nbsp;the&nbsp;source. With&nbsp;intent confirmed, the&nbsp;agent moves ahead with&nbsp;the&nbsp;offer on&nbsp;its&nbsp;own, and&nbsp;at&nbsp;any sign of&nbsp;ambiguity it&nbsp;stops and&nbsp;verifies before acting.</p>
+  <p class="card__efeito"><span class="t-rotulo">Effect</span> Reduced wrong offers made too early, one of&nbsp;the&nbsp;main drop off points.</p>
+</article><article class="card" data-tamanho="terco">
+  <img class="icone" src="../assets/ds/icones/lupa-azul.svg" alt="" width="48" height="48"><span class="t-rotulo">Layer 04</span><h3>Reading deviations instead of&nbsp;reading everything</h3><p class="t-apoio">The&nbsp;team started reviewing only the&nbsp;points where the&nbsp;conversation strayed from&nbsp;the&nbsp;expected pattern for&nbsp;that source, instead of&nbsp;reading full transcripts.</p>
+  <p class="card__efeito"><span class="t-rotulo">Effect</span> Made it&nbsp;possible to&nbsp;review a&nbsp;high volume of&nbsp;conversations quickly and&nbsp;adjust the&nbsp;entry boundary based on&nbsp;real data.</p>
+</article><article class="card" data-tamanho="terco">
+  <img class="icone" src="../assets/ds/icones/alvo-azul.svg" alt="" width="48" height="48"><span class="t-rotulo">Layer 05</span><h3>Controlled testing in&nbsp;production</h3><p class="t-apoio">Run the&nbsp;redesign in&nbsp;production with&nbsp;controlled tests, comparing conversion rate by&nbsp;source before and&nbsp;after, instead of&nbsp;validating the&nbsp;change in&nbsp;isolation in&nbsp;a&nbsp;test environment.</p>
+  <p class="card__efeito"><span class="t-rotulo">Effect</span> Isolated the&nbsp;8 point gain in&nbsp;qualified lead conversion by&nbsp;lead source.</p>
+</article></div>
+    </section>
+
+    <section class="section" id="antes-e-depois" aria-labelledby="antes-e-depois-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>04 · Before and&nbsp;after</p>
+      <h2 class="t-titulo" id="antes-e-depois-titulo" data-revelar>The&nbsp;same Instagram lead, in&nbsp;both versions of&nbsp;the&nbsp;entry boundary</h2>
+      <p class="t-apoio" data-revelar>Illustrative conversation. The&nbsp;layer notes link each fix to&nbsp;the&nbsp;matching point in&nbsp;the&nbsp;list above.</p>
+      <div class="compare" data-revelar>
+  <div class="card compare__lado" data-variant="muted">
+    <p class="compare__cabeca"><span class="badge"><img class="icone-inline" src="../assets/ds/icones/xis-azul.svg" alt="" width="20" height="20">Before</span><span class="badge" data-variant="tinta">Conversation abandoned</span></p>
+    <ol class="turnos"><li class="turno"><span class="t-rotulo">Lead · Instagram</span><p class="turno__fala">Hi, I saw this on&nbsp;Instagram and&nbsp;wanted to&nbsp;know more</p></li><li class="turno turno--agente"><span class="t-rotulo">Agent</span><p class="turno__fala">Hello! How are you? I can help you with&nbsp;information about our&nbsp;products. What's your name?</p><span class="turno__nota">Treats the&nbsp;first message as&nbsp;a&nbsp;generic question</span></li><li class="turno"><span class="t-rotulo">Lead · Instagram</span><p class="turno__fala">It's about that thing from&nbsp;the&nbsp;ad</p></li><li class="turno turno--agente"><span class="t-rotulo">Agent</span><p class="turno__fala">We&nbsp;have several options available. Would you like to&nbsp;close the&nbsp;annual plan in&nbsp;12 interest free installments?</p><span class="turno__nota">Offer made before any intent exists</span></li><li class="turno"><span class="t-rotulo">Lead · Instagram</span><p class="turno__fala">…</p><span class="turno__nota">Conversation abandoned on&nbsp;the&nbsp;fourth turn</span></li></ol>
+  </div>
+  <div class="card compare__lado" data-variant="acento">
+    <p class="compare__cabeca"><span class="badge"><img class="icone-inline" src="../assets/ds/icones/check-azul.svg" alt="" width="20" height="20">After</span><span class="badge" data-variant="tinta">Lead converted</span></p>
+    <ol class="turnos"><li class="turno"><span class="t-rotulo">Lead · Instagram</span><p class="turno__fala">Hi, I saw this on&nbsp;Instagram and&nbsp;wanted to&nbsp;know more</p></li><li class="turno turno--agente"><span class="t-rotulo">Agent</span><p class="turno__fala">Hi! You came from&nbsp;the&nbsp;winter campaign ad. Is&nbsp;that what you'd like to&nbsp;talk about, or&nbsp;something else?</p><span class="turno__nota">Layer 02, journey by&nbsp;source</span></li><li class="turno"><span class="t-rotulo">Lead · Instagram</span><p class="turno__fala">Yes, that's it</p></li><li class="turno turno--agente"><span class="t-rotulo">Agent</span><p class="turno__fala">Great. Before I share prices, just to&nbsp;confirm, is&nbsp;it&nbsp;for&nbsp;your own use or&nbsp;for&nbsp;resale?</p><span class="turno__nota">Layer 03, verifies before offering</span></li><li class="turno"><span class="t-rotulo">Lead · Instagram</span><p class="turno__fala">My&nbsp;own use</p></li><li class="turno turno--agente"><span class="t-rotulo">Agent</span><p class="turno__fala">Then the&nbsp;option that makes sense is&nbsp;the&nbsp;one from&nbsp;the&nbsp;ad, with&nbsp;delivery to&nbsp;your area. Shall I reserve it&nbsp;for&nbsp;you now?</p><span class="turno__nota">Layer 03, moves ahead alone once intent is&nbsp;confirmed</span></li><li class="turno"><span class="t-rotulo">Lead · Instagram</span><p class="turno__fala">Yes, please reserve it</p></li></ol>
+  </div>
+</div>
+    </section>
+
+    <section class="section" id="resultado" aria-labelledby="resultado-titulo">
+      <p class="section__rotulo t-rotulo" data-revelar>05 · Result</p>
+      <h2 class="t-titulo" id="resultado-titulo" data-revelar>The&nbsp;agent stopped answering the&nbsp;message and&nbsp;started answering the&nbsp;intent</h2>
+      <div class="prosa" data-revelar><p>Qualified lead conversion rose 8 points, measured by&nbsp;the&nbsp;rate of&nbsp;the&nbsp;conversational sales agents. The&nbsp;gain didn't come from&nbsp;a&nbsp;better offer or&nbsp;more persuasive copy.</p><p>It&nbsp;came from&nbsp;the&nbsp;two sources that lost the&nbsp;most conversion before the&nbsp;change, Instagram and&nbsp;WhatsApp broadcasts.</p></div>
+      <div class="cards" data-layout="mosaico" data-revelar><div class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/grafico-azul.svg" alt="" width="48" height="48"><div class="stat"><span class="stat__valor">+8%</span><p class="stat__frase">in&nbsp;qualified lead conversion, from&nbsp;24% to&nbsp;32%</p></div></div><div class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/dialogo-azul.svg" alt="" width="48" height="48"><div class="stat"><span class="stat__valor"><span aria-hidden="true">~</span><span class="sr">about </span>40k</span><p class="stat__frase">conversations compared in&nbsp;production</p></div></div><div class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/calendario-azul.svg" alt="" width="48" height="48"><div class="stat"><span class="stat__valor">8 weeks</span><p class="stat__frase">of&nbsp;measurement against the&nbsp;previous flow over the&nbsp;same period</p></div></div><div class="card" data-tamanho="meio"><img class="icone" src="../assets/ds/icones/fronteira-azul.svg" alt="" width="48" height="48"><div class="stat"><span class="stat__valor">2 sources</span><p class="stat__frase">redesigned, Instagram and&nbsp;WhatsApp broadcasts</p></div></div></div>
+      <div class="callout superficie-tinta" data-revelar>
+  <span class="badge" data-variant="acento">What I take from&nbsp;this</span>
+  <p class="callout__frase">The&nbsp;interface is&nbsp;no&nbsp;longer the&nbsp;main object of&nbsp;the&nbsp;work. The&nbsp;object is&nbsp;the&nbsp;decision.</p>
+  <p class="prosa">What the&nbsp;agent can decide on&nbsp;its&nbsp;own, what it&nbsp;needs to&nbsp;verify before acting, and&nbsp;how it&nbsp;shows that to&nbsp;the&nbsp;people who need to&nbsp;trust the&nbsp;result. Designing that layer well is&nbsp;what drove the&nbsp;conversion gain.</p>
+</div>
+      <div class="fechamento" data-revelar>
+  <p class="prosa">I work on&nbsp;decision design for&nbsp;conversational products. If this kind of&nbsp;layer is&nbsp;a&nbsp;problem in&nbsp;your product, <a class="link" href="https://wa.me/5511977346175" target="_blank" rel="noopener">message me on&nbsp;WhatsApp</a> or&nbsp;see the&nbsp;next case.</p>
+  <a class="button" href="case-inpulse.html">Next case, Inpulse <span aria-hidden="true">→</span></a>
+</div>
+    </section>
+  </div>
+</main>
+<footer class="footer superficie-tinta">
+  <div class="container">
+    <div class="footer__grade">
+      <div class="footer__chamada">
+        <h2 class="t-titulo">Want to&nbsp;talk about a&nbsp;similar problem?</h2>
+        <a class="button" href="https://wa.me/5511977346175" target="_blank" rel="noopener">WhatsApp +55 11 97734-6175 <span aria-hidden="true">↗</span></a>
+        <a class="link" data-variant="externo" href="https://www.linkedin.com/in/maiajeff/" target="_blank" rel="noopener">linkedin.com/in/maiajeff <i aria-hidden="true">↗</i></a>
+      </div>
+      <nav class="footer__col" aria-label="Pages">
+        <p class="t-rotulo">Pages</p>
+        <ul>
+          <li><a class="link" href="index.html">Home</a></li>
+          <li><a class="link" href="case-processo.html">Process with&nbsp;AI</a></li>
+          <li><a class="link" href="case-design-system.html">Design system</a></li>
+          <li><a class="link" href="case-omnichat.html" aria-current="page">Omnichat</a></li>
+          <li><a class="link" href="case-inpulse.html">Inpulse</a></li>
+          <li><a class="link" href="case-mapa-experiencia.html">Experience map</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Individual Contributor">
+        <p class="t-rotulo">Individual Contributor</p>
+        <ul>
+          <li><a class="link" data-variant="externo" href="https://jeffmaia.github.io/dieta/linha-do-tempo/" target="_blank" rel="noopener">Diet <i aria-hidden="true">↗</i></a></li>
+          <li><a class="link" data-variant="externo" href="https://calistenia-blush.vercel.app/historia/" target="_blank" rel="noopener">Calisthenics <i aria-hidden="true">↗</i></a></li>
+          <li><span class="breve">Finance<span class="breve__selo">coming soon</span></span></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__meta">
+      <span class="t-rotulo">Jeff Maia · São Paulo, Brazil</span>
+      <a class="link" data-variant="topo" href="#top">Back to&nbsp;top <i aria-hidden="true">↑</i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/ds/componentes.js"></script>
+</body>
+</html>

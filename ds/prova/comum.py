@@ -4,7 +4,20 @@ para as variações só mudarem a forma.
 
 `pre` é o caminho da página até a raiz do repositório ("../../" ou
 "../../../"), porque as provas moram em profundidades diferentes.
+
+`IDIOMA` é a língua da página que está sendo gerada. A versão em inglês
+(ds/prova/ingles.py) gera as mesmas páginas com "en", dentro de en/, e só
+então troca o texto. Ali os assets ficam um nível acima (`pre` "../"), mas
+as outras páginas do site são vizinhas, por isso os links entre páginas
+usam `pagina(pre)` e não `pre`.
 """
+
+IDIOMA = "pt"
+
+
+def pagina(pre):
+    """O caminho até as outras páginas do site, na mesma língua."""
+    return "" if IDIOMA == "en" else pre
 
 FAVICON = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='14' "
@@ -20,7 +33,7 @@ def cabeca(pre, titulo, css="", corpo_classe="", descricao="", acento="azul", sc
     meta = (f'<meta name="description" content="{descricao}">\n<script src="{pre}assets/analytics.js"></script>'
             if descricao else '<meta name="robots" content="noindex">')
     return f"""<!DOCTYPE html>
-<html lang="pt-BR" data-acento="{acento}">
+<html lang="{"en" if IDIOMA == "en" else "pt-BR"}" data-acento="{acento}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -102,26 +115,44 @@ def href(pre, aqui, arq, atual):
     para `aqui` e é marcada como a atual. Nas provas `aqui` é a própria
     prova. Sem `aqui` (a vitrine), todo item é um link comum."""
     if aqui is None or arq != atual:
-        return f'href="{pre}{arq}"'
+        return f'href="{pagina(pre)}{arq}"'
     return f'href="{aqui}" aria-current="page"'
 
 
-def cabecalho(pre, aqui, pular="Pular para o caso", atual="case-omnichat.html"):
+def seletor_idioma(pre, atual):
+    """O seletor de língua (ver ds/fichas/idioma.md). Leva para a mesma
+    página na outra língua. A língua atual não é link."""
+    pt = f"{pre}{atual}" if IDIOMA == "en" else None
+    en = f"{pre}en/{atual}" if IDIOMA == "pt" else None
+    def item(href, sigla, nome, lang):
+        if href is None:
+            return f'<li><span class="idioma__item" aria-current="true" lang="{lang}"><span aria-hidden="true">{sigla}</span><span class="sr">{nome}</span></span></li>'
+        return f'<li><a class="idioma__item" href="{href}" hreflang="{lang}" lang="{lang}"><span aria-hidden="true">{sigla}</span><span class="sr">{nome}</span></a></li>'
+    rotulo = "Language" if IDIOMA == "en" else "Idioma"
+    return (f'<nav class="idioma" aria-label="{rotulo}"><ul class="idioma__lista" role="list">'
+            + item(pt, "PT", "Português", "pt-BR") + item(en, "EN", "English", "en") + "</ul></nav>")
+
+
+def cabecalho(pre, aqui, pular="Pular para o caso", atual="case-omnichat.html", idioma=False):
     """Barra e menu. Home entra junto com os casos, porque é parte do site.
-    O que leva para fora (LinkedIn, WhatsApp) fica abaixo, menor."""
+    O que leva para fora (LinkedIn, WhatsApp) fica abaixo, menor. Com
+    `idioma` a barra ganha o seletor PT e EN, só nas páginas publicadas."""
+    seletor = seletor_idioma(pre, atual) if idioma else ""
+    acoes = (f'<div class="header__acoes">\n      {seletor}\n      ' if seletor else "")
+    fim_acoes = "\n    </div>" if seletor else ""
     itens = "\n".join(f'      <li><a class="sheet__item" {href(pre, aqui, arq, atual)}><span>{nome}</span></a></li>' for arq, nome in PAGINAS)
     return f"""
 <a class="pular" href="#conteudo">{pular}</a>
 
 <header class="header">
   <div class="container header__inner">
-    <a class="marca" href="{pre}index.html" aria-label="Jeff Maia, Product Design Manager">
+    <a class="marca" href="{pagina(pre)}index.html" aria-label="Jeff Maia, Product Design Manager">
       <b>Jeff Maia</b><span>Product Design Manager</span>
     </a>
-    <button class="menu-botao" type="button" data-sheet-botao aria-expanded="false" aria-controls="menu">
+    {acoes}<button class="menu-botao" type="button" data-sheet-botao aria-expanded="false" aria-controls="menu">
       <span class="menu-botao__icone" aria-hidden="true"><i></i><i></i></span>
       <span class="menu-botao__rotulos"><span>Menu</span><span>Fechar</span></span>
-    </button>
+    </button>{fim_acoes}
   </div>
 </header>
 
@@ -343,7 +374,7 @@ def fechamento(pre, fecho=None, proximo=("case-inpulse.html", "Inpulse")):
     """O convite e o Botão para o próximo caso da fila."""
     return f"""<div class="fechamento">
   <p class="prosa">{fecho or FECHO}</p>
-  <a class="button" href="{pre}{proximo[0]}">Próximo caso, {proximo[1]} <span aria-hidden="true">→</span></a>
+  <a class="button" href="{pagina(pre)}{proximo[0]}">Próximo caso, {proximo[1]} <span aria-hidden="true">→</span></a>
 </div>"""
 
 
@@ -485,7 +516,7 @@ def cartao_caso(pre, n, arq, acento, nome, titulo, frase, salto_, ficha_, compac
         <p class="stat__frase">{que}</p>
       </div>
       <p class="card__ficha">{ficha_}</p>
-      <a class="link" data-variant="seguir" href="{pre}{arq}"><span>Ver o caso<span class="sr">, {nome}</span></span> <i aria-hidden="true">→</i></a>
+      <a class="link" data-variant="seguir" href="{pagina(pre)}{arq}"><span>Ver o caso<span class="sr">, {nome}</span></span> <i aria-hidden="true">→</i></a>
     </div>
   </article>"""
 

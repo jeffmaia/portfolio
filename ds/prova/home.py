@@ -19,15 +19,16 @@ DESCRICAO = c.HERO_APOIO.replace("&nbsp;", " ")
 CARGA = c.CARGA.replace('<div class="carga" aria-hidden="true">', '<div class="carga" aria-hidden="true" data-sem-chegada hidden>', 1)
 
 
-def pagina():
+def pagina(pre=""):
+    """`pre` é "../" na versão em inglês, que mora em en/."""
     corpo = f"""
 <main id="conteudo" class="container">
-  {c.hero("")}
-  {c.lista_projetos("")}
-  {c.carrossel_casos("")}
+  {c.hero(pre)}
+  {c.lista_projetos(pre)}
+  {c.carrossel_casos(pre)}
 </main>"""
-    return (c.cabeca("", TITULO_PAGINA, descricao=DESCRICAO, acento="lime", script=c.HERO_ESPERA) + CARGA
-            + c.cabecalho("", ARQUIVO, "Pular para o conteúdo", atual=ARQUIVO) + corpo + c.rodape("", ARQUIVO, atual=ARQUIVO))
+    return (c.cabeca(pre, TITULO_PAGINA, descricao=DESCRICAO, acento="lime", script=c.HERO_ESPERA) + CARGA
+            + c.cabecalho(pre, ARQUIVO, "Pular para o conteúdo", atual=ARQUIVO, idioma=True) + corpo + c.rodape(pre, ARQUIVO, atual=ARQUIVO))
 
 
 if __name__ == "__main__":

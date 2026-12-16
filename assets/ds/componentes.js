@@ -201,6 +201,8 @@ const duracao = (nome) => parseFloat(getComputedStyle(document.documentElement).
   const botao = nav.querySelector(".sumario__botao");
   const aviso = nav.querySelector(".sumario__aviso");
   const segs = [...nav.querySelectorAll(".sumario__seg")];
+  // O aviso volta ao título do Sumário, na língua da página.
+  const titulo = nav.querySelector(".sumario__titulo")?.textContent || "";
   let vez = -2;
   let pedido = 0;
   let calmaria;
@@ -215,7 +217,7 @@ const duracao = (nome) => parseFloat(getComputedStyle(document.documentElement).
     vez = i;
     itens.forEach((a, j) => (j === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
     segs.forEach((s, j) => { s.dataset.estado = j < i ? "lido" : j === i ? "atual" : ""; });
-    if (aviso) aviso.textContent = i < 0 ? "Neste caso" : [...itens[i].children].map((e) => e.textContent).filter(Boolean).join(" ");
+    if (aviso) aviso.textContent = i < 0 ? titulo : [...itens[i].children].map((e) => e.textContent).filter(Boolean).join(" ");
   }
 
   addEventListener("scroll", () => {
