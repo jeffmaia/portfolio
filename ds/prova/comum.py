@@ -567,7 +567,14 @@ PROJETOS_APOIO = ("Além de liderar times, eu&nbsp;construo. Cada projeto tem id
                   "e&nbsp;um site que conta como ele foi feito, do&nbsp;primeiro esboço ao&nbsp;ar.")
 
 
+def url_projeto(url):
+    """A história de cada projeto também existe em inglês, no mesmo
+    endereço com en/ no fim. A versão em inglês do site leva para ela."""
+    return f"{url}en/" if url and IDIOMA == "en" else url
+
+
 def cartao_projeto(pre, n, url, icone_, nome, frase):
+    url = url_projeto(url)
     acao = (f'<a class="link" data-variant="externo" href="{url}" target="_blank" rel="noopener"><span>Ler a história<span class="sr"> do projeto {nome}, em outro site</span></span> <i aria-hidden="true">↗</i></a>'
             if url else '<p class="card__breve">Em breve</p>')
     return f"""<article class="card" data-variant="projeto">
@@ -597,6 +604,6 @@ def lista_projetos(pre, revelar=True):
 
 def links_projetos(classe=""):
     """Os projetos IC como Links externos, para o menu e o rodapé."""
-    return "\n".join(f'          <li><a class="link{classe}" data-variant="externo" href="{url}" target="_blank" rel="noopener">{nome} <i aria-hidden="true">↗</i></a></li>'
+    return "\n".join(f'          <li><a class="link{classe}" data-variant="externo" href="{url_projeto(url)}" target="_blank" rel="noopener">{nome} <i aria-hidden="true">↗</i></a></li>'
                      if url else f'          <li><span class="breve">{nome}<span class="breve__selo">em breve</span></span></li>'
                      for url, _, nome, _ in PROJETOS)
